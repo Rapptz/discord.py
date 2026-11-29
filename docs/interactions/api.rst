@@ -230,6 +230,37 @@ CheckboxGroupComponent
     :inherited-members:
 
 
+Overflow
+~~~~~~~~~
+
+The library provides classes to help create the overflow menu component.
+
+OverflowMenuComponent
+++++++++++++++++++++++
+
+.. attributetable:: OverflowMenuComponent
+
+.. autoclass:: OverflowMenuComponent()
+    :members:
+    :inherited-members:
+
+OverflowMenuGroup
+++++++++++++++++++
+
+.. attributetable:: OverflowMenuGroup
+
+.. autoclass:: OverflowMenuGroup()
+    :members:
+
+OverflowMenuActionItemComponent
+++++++++++++++++++++++++++++++++
+
+.. attributetable:: OverflowMenuActionItemComponent
+
+.. autoclass:: OverflowMenuActionItemComponent()
+    :members:
+    :inherited-members:
+
 AppCommand
 ~~~~~~~~~~~
 
@@ -555,6 +586,18 @@ Enumerations
 
         .. versionadded:: 2.7
 
+    .. attribute:: overflow_menu
+
+        Represents an overflow menu component that contains groups of actions.
+
+        .. versionadded:: 2.8
+
+    .. attribute:: overflow_menu_action_item
+
+        Represents an action inside an overflow menu group.
+
+        .. versionadded:: 2.8
+
 .. class:: ButtonStyle
 
     Represents the style of the button component.
@@ -701,6 +744,34 @@ Enumerations
     .. attribute:: large
 
         A large separator.
+
+.. class:: OverflowMenuActionItemStyle
+
+    Represents the style of an overflow menu action item.
+
+    .. versionadded:: 2.8
+
+    .. attribute:: default
+
+        Represents a standard action that sends an interaction when selected.
+
+    .. attribute:: danger
+
+        Represents an action styled to call attention to a destructive operation.
+
+        Makes the ``label`` red.
+
+    .. attribute:: link
+
+        Represents an action that points to an URL.
+
+    .. attribute:: destructive
+
+        An alias for :attr:`danger`.
+
+    .. attribute:: url
+
+        An alias for :attr:`link`.
 
 .. _discord_ui_kit:
 
@@ -974,6 +1045,45 @@ CheckboxGroup
     :inherited-members:
     :exclude-members: callback, interaction_check
 
+Overflow
+~~~~~~~~~
+
+The library provides classes to help create the overflow menu component.
+
+OverflowMenu
++++++++++++++
+
+.. attributetable:: discord.ui.OverflowMenu
+
+.. autoclass:: discord.ui.OverflowMenu
+    :members:
+    :inherited-members:
+    :exclude-members: callback, interaction_check
+
+OverflowMenuGroup
+++++++++++++++++++
+
+.. attributetable:: discord.ui.OverflowMenuGroup
+
+.. autoclass:: discord.ui.OverflowMenuGroup
+    :members:
+    :inherited-members:
+    :exclude-members: callback, interaction_check
+
+OverflowMenuActionItem
++++++++++++++++++++++++
+
+.. attributetable:: discord.ui.OverflowMenuActionItem
+
+.. autoclass:: discord.ui.OverflowMenuActionItem
+    :members:
+    :inherited-members:
+
+action_item
+++++++++++++
+
+.. autofunction:: discord.ui.action_item
+    :decorator:
 
 .. _discord_app_commands:
 

@@ -25,7 +25,7 @@ DEALINGS IN THE SOFTWARE.
 from __future__ import annotations
 
 import copy
-from typing import Any, Callable, Coroutine, Dict, Generic, Optional, TYPE_CHECKING, Union, Tuple, Type, TypeVar
+from typing import Any, Callable, Coroutine, Dict, Generic, Iterator, Optional, TYPE_CHECKING, Union, Tuple, Type, TypeVar
 
 from ..interactions import Interaction
 from .._types import ClientT
@@ -46,10 +46,12 @@ if TYPE_CHECKING:
     from .container import Container
     from .dynamic import DynamicItem
     from ..app_commands.namespace import ResolveKey
+    from .overflow_menu.group import OverflowMenuGroup
+    from .overflow_menu.menu import OverflowMenu
 
 I = TypeVar('I', bound='Item[Any]')
 V = TypeVar('V', bound='BaseView', covariant=True)
-ContainerType = Union['BaseView', 'ActionRow', 'Container']
+ContainerType = Union['BaseView', 'ActionRow', 'Container', 'OverflowMenu', 'OverflowMenuGroup']
 C = TypeVar('C', bound=ContainerType, covariant=True)
 ItemCallbackType = Callable[[V, Interaction[Any], I], Coroutine[Any, Any, Any]]
 ContainedItemCallbackType = Callable[[C, Interaction[Any], I], Coroutine[Any, Any, Any]]
@@ -215,6 +217,9 @@ class Item(Generic[V]):
 
     def _has_children(self) -> bool:
         return False
+
+    def walk_children(self) -> Iterator[Item[V]]:
+        return iter(())
 
     async def callback(self, interaction: Interaction[ClientT]) -> Any:
         """|coro|

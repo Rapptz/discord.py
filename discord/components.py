@@ -44,6 +44,7 @@ from .enums import (
     SelectDefaultValueType,
     SeparatorSpacing,
     MediaItemLoadingState,
+    OverflowMenuActionItemStyle,
 )
 from .flags import AttachmentFlags
 from .colour import Colour
@@ -78,13 +79,16 @@ if TYPE_CHECKING:
         CheckboxGroupComponent as CheckboxGroupComponentPayload,
         CheckboxGroupOption as CheckboxGroupOptionPayload,
         CheckboxComponent as CheckboxComponentPayload,
+        OverflowMenuComponent as OverflowMenuComponentPayload,
+        OverflowMenuGroup as OverflowMenuGroupPayload,
+        OverflowMenuActionItem as OverflowMenuActionItemPayload,
     )
 
     from .emoji import Emoji
     from .abc import Snowflake
     from .state import ConnectionState
 
-    ActionRowChildComponentType = Union['Button', 'SelectMenu', 'TextInput']
+    ActionRowChildComponentType = Union['Button', 'SelectMenu', 'TextInput', 'OverflowMenuComponent']
     SectionComponentType = Union['TextDisplay']
     MessageComponentType = Union[
         ActionRowChildComponentType,
@@ -98,6 +102,8 @@ if TYPE_CHECKING:
         'Component',
     ]
     OptionPayload = Union[SelectOptionPayload, RadioGroupOptionPayload, CheckboxGroupOptionPayload]
+    SectionAccessoryType = Union['Button', 'ThumbnailComponent', 'OverflowMenuComponent']
+    OverflowMenuGroupChildComponent = Union['OverflowMenuActionItemComponent']
 
 
 __all__ = (
@@ -125,6 +131,9 @@ __all__ = (
     'CheckboxComponent',
     'RadioGroupOption',
     'CheckboxGroupOption',
+    'OverflowMenuComponent',
+    'OverflowMenuGroup',
+    'OverflowMenuActionItemComponent',
 )
 
 
@@ -146,6 +155,8 @@ class Component:
     - :class:`Container`
     - :class:`LabelComponent`
     - :class:`FileUploadComponent`
+    - :class:`OverflowMenuComponent`
+    - :class:`OverflowMenuActionItemComponent`
 
     This class is abstract and cannot be instantiated.
 
@@ -253,11 +264,18 @@ class ActionRow(Component):
 
     This inherits from :class:`Component`.
 
+    This can hold the following components:
+
+    - :class:`Button`
+    - :class:`SelectMenu`
+    - :class:`TextInput`
+    - :class:`OverflowMenuComponent`
+
     .. versionadded:: 2.0
 
     Attributes
     ------------
-    children: List[Union[:class:`Button`, :class:`SelectMenu`, :class:`TextInput`]]
+    children: List[:class:`Component`]
         The children components that this holds, if any.
     id: Optional[:class:`int`]
         The ID of this component.
@@ -837,7 +855,7 @@ class SectionComponent(Component):
 
     def __init__(self, data: SectionComponentPayload, state: Optional[ConnectionState]) -> None:
         self.children: List[SectionComponentType] = []
-        self.accessory: Component = _component_factory(data['accessory'], state)  # type: ignore
+        self.accessory: SectionAccessoryType = _component_factory(data['accessory'], state)  # type: ignore
         self.id: Optional[int] = data.get('id')
 
         for component_data in data['components']:
@@ -1747,6 +1765,181 @@ class CheckboxComponent(Component):
         return payload
 
 
+class OverflowMenuComponent(Component):
+    """Represents an overflow menu component from the Discord Bot UI Kit.
+
+    This inherits from :class:`Component`.
+
+    .. note::
+
+        The user constructible and usable type for creating an overflow menu is
+        :class:`discord.ui.OverflowMenu` not this one.
+
+    .. versionadded:: 2.8
+
+    Parameters
+    -----------
+    id: Optional[:class:`int`]
+        The ID of this component.
+    groups: List[:class:`OverflowMenuGroup`]
+        A list of groups that are part of this overflow menu.
+        Can only be up to 8 groups.
+
+    Attributes
+    ------------
+    id: Optional[:class:`int`]
+        The ID of this component.
+    groups: List[:class:`OverflowMenuGroup`]
+        A list of groups that are part of this overflow menu.
+    """
+
+    __slots__: Tuple[str, ...] = ('id', 'groups')
+
+    __repr_info__: ClassVar[Tuple[str, ...]] = __slots__
+
+    def __init__(self, data: OverflowMenuComponentPayload, /) -> None:
+        self.id: Optional[int] = data.get('id')
+        self.groups: List[OverflowMenuGroup] = [OverflowMenuGroup(group) for group in data.get('groups', [])]
+
+    @property
+    def type(self) -> Literal[ComponentType.overflow_menu]:
+        """:class:`ComponentType`: The type of component."""
+        return ComponentType.overflow_menu
+
+    def to_dict(self) -> OverflowMenuComponentPayload:
+        payload: OverflowMenuComponentPayload = {
+            'type': self.type.value,
+            'groups': [group.to_dict() for group in self.groups],
+        }
+        if self.id is not None:
+            payload['id'] = self.id
+
+        return payload
+
+
+class OverflowMenuGroup:
+    """Represents an overflow menu's group
+
+    .. versionadded:: 2.8
+
+    .. note::
+
+        The user constructible and usable type for creating an overflow menu group is
+        :class:`discord.ui.OverflowMenuGroup` not this one.
+
+    Parameters
+    -----------
+    label: Optional[:class:`str`]
+        The label of the group, if any.
+        Can only be up to 80 characters.
+    children: List[:class:`Components`]
+        A list of children that are part of this group.
+        Can only be up to 8 items.
+
+    Attributes
+    -----------
+    label: Optional[:class:`str`]
+        The label of the group, if any.
+    children: List[:class:`Component`]
+        A list of children that are part of this group.
+    """
+
+    __slots__ = ('label', 'children')
+    __repr_info__: ClassVar[tuple[str, ...]] = __slots__
+
+    def __init__(self, data: OverflowMenuGroupPayload, /) -> None:
+        self.label: Optional[str] = data.get('label')
+        self.children: List[OverflowMenuGroupChildComponent] = []
+
+        for component_data in data.get('components', []):
+            component = _component_factory(component_data)
+
+            if component is not None:
+                self.children.append(component)  # type: ignore # should be the correct type here
+
+    def to_dict(self) -> OverflowMenuGroupPayload:
+        base: OverflowMenuGroupPayload = {
+            'components': [component.to_dict() for component in self.children],
+        }
+        if self.label is not None:
+            base['label'] = self.label
+        return base
+
+
+class OverflowMenuActionItemComponent(Component):
+    """Represents an overflow menu's action item component from the Discord Bot UI Kit.
+
+    .. versionadded:: 2.8
+
+    .. note::
+
+        The user constructible and usable type for creating an overflow menu action item is
+        :class:`discord.ui.OverflowMenuActionItem` not this one.
+
+    Parameters
+    -----------
+    custom_id: :class:`str`
+        The ID of the component that gets received during an interaction.
+    label: :class:`str`
+        The label of the action item. This is displayed to users.
+        Can only be up to 80 characters.
+    style: :class:`OverflowMenuActionItemStyle`
+        The style of the action item.
+    description: Optional[:class:`str`]
+        An additional description of the action item, if any.
+        Can only be up to 100 characters.
+    url: Optional[:class:`str`]
+        The URL of the action item, if any. Only applicable for
+        :attr:`OverflowMenuActionItemStyle.link` style items.
+    emoji: Optional[:class:`PartialEmoji`]
+        The emoji to display for the action item, if any.
+    disabled: :class:`bool`
+        Whether this action item is disabled. Defaults to ``False``.
+    """
+
+    __slots__ = ('id', 'custom_id', 'label', 'style', 'description', 'url', 'emoji', 'disabled')
+    __repr_info__: ClassVar[tuple[str, ...]] = __slots__
+
+    def __init__(self, data: OverflowMenuActionItemPayload, /) -> None:
+        super().__init__()
+
+        self.id: Optional[int] = data.get('id')
+        self.custom_id: Optional[str] = data.get('custom_id')
+        self.label: str = data['label']
+        self.style: OverflowMenuActionItemStyle = try_enum(OverflowMenuActionItemStyle, data.get('style', 1))
+        self.description: Optional[str] = data.get('description')
+        self.url: Optional[str] = data.get('url')
+        self.disabled: bool = data.get('disabled', False)
+
+        try:
+            self.emoji = PartialEmoji.from_dict(data['emoji'])  # pyright: ignore[reportTypedDictNotRequiredAccess]
+        except KeyError:
+            self.emoji = None
+
+    @property
+    def type(self) -> Literal[ComponentType.overflow_menu_action_item]:
+        """:class:`ComponentType`: The type of component."""
+        return ComponentType.overflow_menu_action_item
+
+    def to_dict(self) -> OverflowMenuActionItemPayload:
+        payload: OverflowMenuActionItemPayload = {
+            'type': self.type.value,
+            'label': self.label,
+            'style': self.style.value,
+            'disabled': self.disabled,
+        }
+        if self.custom_id:
+            payload['custom_id'] = self.custom_id
+        if self.description:
+            payload['description'] = self.description
+        if self.url:
+            payload['url'] = self.url
+        if self.emoji:
+            payload['emoji'] = self.emoji.to_dict()
+
+        return payload
+
+
 def _component_factory(data: ComponentPayload, state: Optional[ConnectionState] = None) -> Optional[Component]:
     if data['type'] == 1:
         return ActionRow(data)
@@ -1780,3 +1973,8 @@ def _component_factory(data: ComponentPayload, state: Optional[ConnectionState] 
         return CheckboxGroupComponent(data)
     elif data['type'] == 23:
         return CheckboxComponent(data)
+    elif data['type'] == 25:
+        return OverflowMenuComponent(data)
+    elif data['type'] == 26:
+        return OverflowMenuActionItemComponent(data)
+    return None
