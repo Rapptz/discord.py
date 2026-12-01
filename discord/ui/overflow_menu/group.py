@@ -28,7 +28,7 @@ import copy
 from typing import TYPE_CHECKING, Any, Callable, Dict, Generator, List, Optional, TypeVar, Union
 
 from ...enums import ComponentType, OverflowMenuActionItemStyle
-from ...utils import get as _utils_get
+from ...utils import get as _utils_get, MISSING
 from ..item import Item, _ItemCallback
 from .action_item import OverflowMenuActionItem, action_item as _action_item
 
@@ -77,10 +77,10 @@ class OverflowMenuGroup(Item[V]):
     def __init__(
         self,
         *children: Item[V],
-        label: Optional[str] = None,
+        label: Optional[str] = MISSING,
     ) -> None:
         super().__init__()
-        self.label = label or self.__overflow_menu_group_label__
+        self.label = self.__overflow_menu_group_label__ if label is MISSING else label
         self._children: List[Item[V]] = self._init_children()
         for child in children:
             self.add_item(child)
@@ -88,9 +88,10 @@ class OverflowMenuGroup(Item[V]):
         if len(self._children) > 8:
             raise ValueError(f'{self.__class__.__name__} cannot have more than 8 action items')
 
-    def __init_subclass__(cls, *, label: Optional[str] = None) -> None:
+    def __init_subclass__(cls, *, label: Optional[str] = MISSING) -> None:
         super().__init_subclass__()
-        cls.__overflow_menu_group_label__ = label
+        if label is not MISSING:
+            cls.__overflow_menu_group_label__ = label
 
         children: Dict[str, ContainedItemCallbackType[Self, Any]] = {}
         for base in reversed(cls.__mro__):
