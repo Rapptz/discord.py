@@ -206,7 +206,7 @@ class OverflowMenuGroup(Item[V]):
 
         Parameters
         -----------
-        action_item: :class:'Item`
+        item: :class:`Item`
             The item to remove from this group.
         """
         try:
@@ -249,7 +249,7 @@ class OverflowMenuGroup(Item[V]):
         Yields
         -------
         :class:`Item`
-            The chikdren in this overflow menu group.
+            A child of this overflow menu group.
         """
         yield from self._children
 

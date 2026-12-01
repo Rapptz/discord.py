@@ -1832,7 +1832,7 @@ class OverflowMenuGroup:
     label: Optional[:class:`str`]
         The label of the group, if any.
         Can only be up to 80 characters.
-    children: List[:class:`Components`]
+    children: List[:class:`Component`]
         A list of children that are part of this group.
         Can only be up to 8 items.
 

@@ -196,6 +196,16 @@ class OverflowMenu(Item[V]):
         return self._groups.copy()
 
     def walk_children(self) -> Iterator[Item[Any]]:
+        """Walks through all children of this overflow menu.
+
+        .. note::
+            This will yield all children of all groups, but not the groups themselves.
+
+        Yields
+        ------
+        :class:`Item`
+            A child of this overflow menu.
+        """
         for group in self.groups:
             yield from group.walk_children()
 

@@ -1078,6 +1078,7 @@ OverflowMenuActionItem
 .. autoclass:: discord.ui.OverflowMenuActionItem
     :members:
     :inherited-members:
+    :exclude-members: walk_children
 
 action_item
 ++++++++++++
