@@ -197,7 +197,6 @@ class OverflowMenu(Item[V]):
 
     def walk_children(self) -> Iterator[Item[Any]]:
         for group in self.groups:
-            yield group
             yield from group.walk_children()
 
     def add_item(self, item: OverflowMenuGroup[Any]) -> Self:

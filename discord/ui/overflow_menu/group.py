@@ -242,6 +242,9 @@ class OverflowMenuGroup(Item[V]):
     def walk_children(self) -> Generator[Item[V], None, None]:
         """Walks through all the action items in this overflow menu group.
 
+        .. note::
+            This will yield all children of this group, but not the group itself.
+
         Yields
         -------
         :class:`Item`
