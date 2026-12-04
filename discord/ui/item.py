@@ -92,9 +92,9 @@ class Item(Generic[V]):
     - :class:`discord.ui.RadioGroup`
     - :class:`discord.ui.CheckboxGroup`
     - :class:`discord.ui.Checkbox`
-- :class:`discord.ui.OverflowMenu`
-- :class:`discord.ui.OverflowMenuGroup`
-- :class:`discord.ui.OverflowMenuActionItem`
+    - :class:`discord.ui.OverflowMenu`
+    - :class:`discord.ui.OverflowMenuGroup`
+    - :class:`discord.ui.OverflowMenuActionItem`
 
     .. versionadded:: 2.0
     """
