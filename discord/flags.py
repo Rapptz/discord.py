@@ -1778,6 +1778,16 @@ class ChannelFlags(BaseFlags):
         """
         return 1 << 15
 
+    @flag_value
+    def channel_obfuscated(self):
+
+        return 1 << 17
+
+    @flag_value
+    def is_spoiler_channel(self):
+
+        return 1 << 21
+
 
 class ArrayFlags(BaseFlags):
     @classmethod
