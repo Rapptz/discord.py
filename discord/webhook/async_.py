@@ -766,7 +766,7 @@ class _WebhookState:
     def allowed_mentions(self) -> Optional[AllowedMentions]:
         return None
 
-    def get_reaction_emoji(self, data: PartialEmojiPayload) -> Union[PartialEmoji, Emoji, str]:
+    def get_emoji_from_partial_payload(self, data: PartialEmojiPayload) -> Union[PartialEmoji, Emoji, str]:
         if self._parent is not None:
             return self._parent.get_emoji_from_partial_payload(data)
 
