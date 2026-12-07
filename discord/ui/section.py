@@ -117,8 +117,9 @@ class Section(Item[V]):
             raise TypeError(f'Expected an Item, got {value.__class__.__name__!r} instead')
 
         old = getattr(self, '_accessory', None)
-        if self._view and old is not None:
-            self._view._add_count(value._total_count - old._total_count)
+        if old is not None:
+            if self._view is not None:
+                self._view._add_count(value._total_count - old._total_count)
             old._detach_view()
 
         value._update_view(self.view)
