@@ -888,14 +888,15 @@ def resolve_invite(invite: Union[Invite, str]) -> ResolvedInvite:
             url = yarl.URL(invite)
             code = url.parts[-1]
             event_id = url.query.get('event')
-
-            return ResolvedInvite(code, int(event_id) if event_id else None)
+        else:
+            code = invite
+            event_id = None
 
         allowed_characters = r'[a-zA-Z0-9\-_]+'
-        if not re.fullmatch(allowed_characters, invite):
+        if not re.fullmatch(allowed_characters, code):
             raise ValueError('Invite contains characters that are not allowed')
 
-        return ResolvedInvite(invite, None)
+        return ResolvedInvite(invite, int(event_id) if event_id else None)
 
 
 def resolve_template(code: Union[Template, str]) -> str:
