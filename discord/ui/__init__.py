@@ -28,3 +28,5 @@ from .label import *
 from .file_upload import *
 from .radio import *
 from .checkbox import *
+from .collapsible import *
+from .collapsible_item import *
