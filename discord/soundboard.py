@@ -83,14 +83,6 @@ class BaseSoundboardSound(Hashable, AssetMixin):
         self.id: int = int(data['sound_id'])
         self._update(data)
 
-    def __eq__(self, other: object) -> bool:
-        if isinstance(other, self.__class__):
-            return self.id == other.id
-        return NotImplemented
-
-    def __ne__(self, other: object) -> bool:
-        return not self.__eq__(other)
-
     def _update(self, data: BaseSoundboardSoundPayload):
         self.volume: float = data['volume']
 
