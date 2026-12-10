@@ -102,6 +102,7 @@ __all__ = (
     'Guild',
     'GuildPreview',
     'BanEntry',
+    'BulkBanResult',
 )
 
 MISSING = utils.MISSING
