@@ -2678,7 +2678,7 @@ class HTTPClient:
             'flags',
             'icon',
             'cover_image',
-            'interactions_endpoint_url ',
+            'interactions_endpoint_url',
             'tags',
             'integration_types_config',
         )
