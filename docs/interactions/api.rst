@@ -702,6 +702,28 @@ Enumerations
 
         A large separator.
 
+.. class:: ThumbnailSize
+ 
+    The thumbnail's size type.
+
+    .. versionadded:: 2.8
+
+    .. attribute:: large_responsive
+
+        A large size that shrinks when the message has less room.
+    .. attribute:: large
+
+        A large size.
+    .. attribute:: medium_responsive
+
+        A medium size that shrinks when the message has less room.
+    .. attribute:: medium
+
+        A medium size.
+    .. attribute:: small
+
+        A small size.
+
 .. _discord_ui_kit:
 
 Bot UI Kit

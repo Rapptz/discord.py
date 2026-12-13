@@ -84,6 +84,7 @@ __all__ = (
     'OnboardingPromptType',
     'OnboardingMode',
     'SeparatorSpacing',
+    'ThumbnailSize',
     'MediaItemLoadingState',
     'CollectibleType',
     'NameplatePalette',
@@ -979,6 +980,14 @@ class OnboardingMode(Enum):
 class SeparatorSpacing(Enum):
     small = 1
     large = 2
+
+
+class ThumbnailSize(Enum):
+    large_responsive = 0
+    large = 1
+    medium_responsive = 2
+    medium = 3
+    small = 4
 
 
 class MediaItemLoadingState(Enum):

@@ -36,6 +36,7 @@ TextStyle = Literal[1, 2]
 DefaultValueType = Literal['user', 'role', 'channel']
 SeparatorSpacing = Literal[1, 2]
 MediaItemLoadingState = Literal[0, 1, 2, 3]
+ThumbnailSize = Literal[0, 1, 2, 3, 4]
 
 
 class ComponentBase(TypedDict):
@@ -157,6 +158,7 @@ class ThumbnailComponent(ComponentBase):
     media: UnfurledMediaItem
     description: NotRequired[Optional[str]]
     spoiler: NotRequired[bool]
+    size: NotRequired[ThumbnailSize]
 
 
 class MediaGalleryItem(TypedDict):
