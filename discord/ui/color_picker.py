@@ -194,6 +194,3 @@ class ColorPicker(Item[V]):
             required=component.required,
             default=component.default,
         )
-
-    def is_dispatchable(self) -> bool:
-        return False
