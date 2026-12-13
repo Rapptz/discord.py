@@ -28,3 +28,4 @@ from .label import *
 from .file_upload import *
 from .radio import *
 from .checkbox import *
+from .color_picker import *
