@@ -887,6 +887,8 @@ class ThumbnailComponent(Component):
         The ID of this component.
     size: :class:`ThumbnailSize`
         The size of the thumbnail.
+
+        .. versionadded:: 2.8
     """
 
     __slots__ = (
@@ -920,13 +922,11 @@ class ThumbnailComponent(Component):
             'description': self.description,
             'spoiler': self.spoiler,
             'type': self.type.value,
+            'size': self.size.value,
         }
 
         if self.id is not None:
             payload['id'] = self.id
-
-        if self.size is not ThumbnailSize.large_responsive:
-            payload['size'] = self.size.value
 
         return payload  # type: ignore
 

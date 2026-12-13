@@ -62,6 +62,8 @@ class Thumbnail(Item[V]):
         The ID of this component. This must be unique across the view.
     size: :class:`discord.ThumbnailSize`
         The size of the thumbnail. Defaults to :attr:`discord.ThumbnailSize.large_responsive`.
+
+        .. versionadded:: 2.8
     """
 
     __slots__ = (
@@ -135,11 +137,10 @@ class Thumbnail(Item[V]):
             'spoiler': self.spoiler,
             'media': self.media.to_dict(),
             'description': self.description,
+            'size': self.size.value,
         }
         if self.id is not None:
             base['id'] = self.id
-        if self.size is not ThumbnailSize.large_responsive:
-            base['size'] = self.size.value
         return base
 
     @classmethod
