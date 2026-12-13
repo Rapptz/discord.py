@@ -148,6 +148,7 @@ class Component:
     - :class:`Container`
     - :class:`LabelComponent`
     - :class:`FileUploadComponent`
+    - :class:`ColorPickerComponent`
 
     This class is abstract and cannot be instantiated.
 
