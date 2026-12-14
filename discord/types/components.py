@@ -238,7 +238,7 @@ class ColorPickerComponent(ComponentBase):
     type: Literal[28]
     custom_id: str
     required: NotRequired[bool]
-    default: NotRequired[Optional[int]]
+    default: NotRequired[int]
 
 
 ActionRowChildComponent = Union[ButtonComponent, SelectMenu, TextInput]
