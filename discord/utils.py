@@ -896,7 +896,7 @@ def resolve_invite(invite: Union[Invite, str]) -> ResolvedInvite:
         if not re.fullmatch(allowed_characters, code):
             raise ValueError('Invite contains characters that are not allowed')
 
-        return ResolvedInvite(invite, int(event_id) if event_id else None)
+        return ResolvedInvite(code, int(event_id) if event_id else None)
 
 
 def resolve_template(code: Union[Template, str]) -> str:
