@@ -2456,7 +2456,7 @@ class Guild(Hashable):
 
     async def fetch_members(self, *, limit: Optional[int] = 1000, after: SnowflakeTime = MISSING) -> AsyncIterator[Member]:
         """Retrieves an :term:`asynchronous iterator` that enables receiving the guild's members. In order to use this,
-        :meth:`Intents.members` must be enabled.
+        :attr:`Intents.members` must be enabled.
 
         .. note::
 
@@ -4428,7 +4428,7 @@ class Guild(Hashable):
         """|coro|
 
         Requests all members that belong to this guild. In order to use this,
-        :meth:`Intents.members` must be enabled.
+        :attr:`Intents.members` must be enabled.
 
         This is a websocket operation and can be slow.
 
