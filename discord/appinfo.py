@@ -299,7 +299,6 @@ class AppInfo:
     async def edit(
         self,
         *,
-        reason: Optional[str] = MISSING,
         custom_install_url: Optional[str] = MISSING,
         description: Optional[str] = MISSING,
         role_connections_verification_url: Optional[str] = MISSING,
@@ -373,8 +372,6 @@ class AppInfo:
             The new permissions of the default user installation context. Can be ``None`` to remove the permissions.
 
             .. versionadded: 2.5
-        reason: Optional[:class:`str`]
-            The reason for editing the application. Shows up on the audit log.
 
         Raises
         -------
@@ -493,7 +490,7 @@ class AppInfo:
         if integration_types_config:
             payload['integration_types_config'] = integration_types_config
 
-        data = await self._state.http.edit_application_info(reason=reason, payload=payload)
+        data = await self._state.http.edit_application_info(payload=payload)
         return AppInfo(data=data, state=self._state)
 
 

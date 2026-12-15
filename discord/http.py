@@ -2669,7 +2669,7 @@ class HTTPClient:
     def application_info(self) -> Response[appinfo.AppInfo]:
         return self.request(Route('GET', '/oauth2/applications/@me'))
 
-    def edit_application_info(self, *, reason: Optional[str], payload: Any) -> Response[appinfo.AppInfo]:
+    def edit_application_info(self, *, payload: Any) -> Response[appinfo.AppInfo]:
         valid_keys = (
             'custom_install_url',
             'description',
@@ -2684,7 +2684,7 @@ class HTTPClient:
         )
 
         payload = {k: v for k, v in payload.items() if k in valid_keys}
-        return self.request(Route('PATCH', '/applications/@me'), json=payload, reason=reason)
+        return self.request(Route('PATCH', '/applications/@me'), json=payload)
 
     def get_application_emojis(self, application_id: Snowflake) -> Response[appinfo.ListAppEmojis]:
         return self.request(Route('GET', '/applications/{application_id}/emojis', application_id=application_id))
