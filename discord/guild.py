@@ -384,7 +384,7 @@ class Guild(Hashable):
         Offline members are excluded. This is ``None`` unless the guild is obtained using
         :meth:`Client.fetch_guild` or :meth:`Client.fetch_guilds` with ``with_counts=True``.
 
-        .. versionchanged:: 2.0
+        .. versionadded:: 2.0
     premium_progress_bar_enabled: :class:`bool`
         Indicates if the guild has premium AKA server boost level progress bar enabled.
 
