@@ -784,8 +784,8 @@ class Command(_BaseCommand, Generic[CogT, P, T]):
 
     @property
     def clean_params(self) -> Dict[str, Parameter]:
-        """Dict[:class:`str`, :class:`Parameter`]:
-        Retrieves the parameter dictionary without the context or self parameters.
+        """Dict[:class:`str`, :class:`Parameter`]: Retrieves the parameter dictionary
+        without the context or self parameters.
 
         Useful for inspecting signature.
         """

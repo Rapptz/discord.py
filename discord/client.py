@@ -962,8 +962,7 @@ class Client:
 
     @property
     def status(self) -> Status:
-        """:class:`.Status`:
-        The status being used upon logging on to Discord.
+        """:class:`.Status`: The status being used upon logging on to Discord.
 
         .. versionadded:: 2.0
         """
