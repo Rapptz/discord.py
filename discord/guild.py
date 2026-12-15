@@ -3609,7 +3609,7 @@ class Guild(Hashable):
 
         .. note::
 
-            This method is an API call. For general usage, consider :attr:`get_role` instead.
+            This method is an API call. For general usage, consider :meth:`get_role` instead.
 
         Parameters
         ----------
@@ -3931,7 +3931,7 @@ class Guild(Hashable):
     ) -> WelcomeScreen:
         """|coro|
 
-        A shorthand method of :attr:`WelcomeScreen.edit` without needing
+        A shorthand method of :meth:`WelcomeScreen.edit` without needing
         to fetch the welcome screen beforehand.
 
         The guild must have ``COMMUNITY`` in :attr:`~Guild.features`.
@@ -4393,7 +4393,7 @@ class Guild(Hashable):
     ) -> None:
         """|coro|
 
-        Edits the widget of the guild. This can also be done with :attr:`~Guild.edit`.
+        Edits the widget of the guild. This can also be done with :meth:`~Guild.edit`.
 
         You must have :attr:`~Permissions.manage_guild` to do this.
 
@@ -4776,7 +4776,7 @@ class Guild(Hashable):
 
         .. note::
 
-            This method is an API call. For general usage, consider :attr:`get_soundboard_sound` instead.
+            This method is an API call. For general usage, consider :meth:`get_soundboard_sound` instead.
 
         Raises
         -------

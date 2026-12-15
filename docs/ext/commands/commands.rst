@@ -1222,7 +1222,7 @@ In order to define a hybrid command, the command callback should be decorated wi
         await ctx.send("This is a hybrid command!")
 
 The above command can be invoked as both text and slash command. Note that you have to manually
-sync your :class:`~app_commands.CommandTree` by calling :class:`~app_commands.CommandTree.sync` in order
+sync your :class:`~app_commands.CommandTree` by calling :meth:`~app_commands.CommandTree.sync` in order
 for slash commands to appear.
 
 .. image:: /images/commands/hybrid1.png

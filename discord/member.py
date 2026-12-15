@@ -1019,7 +1019,7 @@ class Member(discord.abc.Messageable, _UserTag):
         .. note::
 
             Requesting members that are not the client is equivalent
-            to :attr:`.edit` providing ``suppress`` as ``False``.
+            to :meth:`.edit` providing ``suppress`` as ``False``.
 
         .. versionadded:: 1.7
 
