@@ -143,7 +143,8 @@ class Paginator:
         The maximum amount of codepoints allowed in a page.
     linesep: :class:`str`
         The character string inserted between lines. e.g. a newline character.
-            .. versionadded:: 1.7
+
+        .. versionadded:: 1.7
     """
 
     def __init__(

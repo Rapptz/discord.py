@@ -974,9 +974,9 @@ class Intents(BaseFlags):
         - :meth:`Client.get_emoji`
         - :meth:`Client.get_sticker`
         - :meth:`Client.get_soundboard_sound`
-        - :meth:`Client.emojis`
-        - :meth:`Client.stickers`
-        - :meth:`Client.soundboard_sounds`
+        - :attr:`Client.emojis`
+        - :attr:`Client.stickers`
+        - :attr:`Client.soundboard_sounds`
         - :attr:`Guild.emojis`
         - :attr:`Guild.stickers`
         - :attr:`Guild.soundboard_sounds`
@@ -1332,6 +1332,7 @@ class Intents(BaseFlags):
         """:class:`bool`: Whether auto moderation execution related events are enabled.
 
         This corresponds to the following events:
+
         - :func:`on_automod_action`
 
         .. versionadded:: 2.0

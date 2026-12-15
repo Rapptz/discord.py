@@ -1939,7 +1939,7 @@ class StageChannel(VocalGuildChannel):
         You must have :attr:`~Permissions.manage_channels` to do this.
 
         .. versionchanged:: 2.0
-            The ``topic`` parameter must now be set via :attr:`create_instance`.
+            The ``topic`` parameter must now be set via :meth:`create_instance`.
 
         .. versionchanged:: 2.0
             Edits are no longer in-place, the newly edited channel is returned instead.

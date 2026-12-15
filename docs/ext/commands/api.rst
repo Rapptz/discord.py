@@ -676,6 +676,9 @@ Exceptions
 .. autoexception:: discord.ext.commands.NotOwner
     :members:
 
+.. autoexception:: discord.ext.commands.ObjectNotFound
+    :members:
+
 .. autoexception:: discord.ext.commands.MessageNotFound
     :members:
 
@@ -722,6 +725,9 @@ Exceptions
     :members:
 
 .. autoexception:: discord.ext.commands.BadBoolArgument
+    :members:
+
+.. autoexception:: discord.ext.commands.BadTimestampArgument
     :members:
 
 .. autoexception:: discord.ext.commands.RangeError
@@ -801,6 +807,7 @@ Exception Hierarchy
                 - :exc:`~.commands.MissingRequiredAttachment`
                 - :exc:`~.commands.TooManyArguments`
                 - :exc:`~.commands.BadArgument`
+                    - :exc:`~.commands.ObjectNotFound`
                     - :exc:`~.commands.MessageNotFound`
                     - :exc:`~.commands.MemberNotFound`
                     - :exc:`~.commands.GuildNotFound`
@@ -816,6 +823,7 @@ Exception Hierarchy
                     - :exc:`~.commands.SoundboardSoundNotFound`
                     - :exc:`~.commands.PartialEmojiConversionFailure`
                     - :exc:`~.commands.BadBoolArgument`
+                    - :exc:`~.commands.BadTimestampArgument`
                     - :exc:`~.commands.RangeError`
                     - :exc:`~.commands.ThreadNotFound`
                     - :exc:`~.commands.FlagError`

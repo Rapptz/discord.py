@@ -633,16 +633,16 @@ class Role(Hashable):
         -----------
         beginning: :class:`bool`
             Whether to move this at the beginning of the role list, above the default role.
-            This is mutually exclusive with `end`, `above`, and `below`.
+            This is mutually exclusive with ``end``, ``above``, and ``below``.
         end: :class:`bool`
             Whether to move this at the end of the role list.
-            This is mutually exclusive with `beginning`, `above`, and `below`.
+            This is mutually exclusive with ``beginning``, ``above``, and ``below``.
         above: :class:`Role`
             The role that should be above our current role.
-            This mutually exclusive with `beginning`, `end`, and `below`.
+            This mutually exclusive with ``beginning``, ``end``, and ``below``.
         below: :class:`Role`
             The role that should be below our current role.
-            This mutually exclusive with `beginning`, `end`, and `above`.
+            This mutually exclusive with ``beginning``, ``end``, and ``above``.
         offset: :class:`int`
             The number of roles to offset the move by. For example,
             an offset of ``2`` with ``beginning=True`` would move

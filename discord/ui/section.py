@@ -130,7 +130,7 @@ class Section(Item[V]):
 
     def walk_children(self) -> Generator[Item[V], None, None]:
         """An iterator that recursively walks through all the children of this section
-        and its children, if applicable. This includes the `accessory`.
+        and its children, if applicable. This includes the ``accessory``.
 
         Yields
         ------
