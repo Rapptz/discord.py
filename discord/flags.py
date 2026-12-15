@@ -1332,6 +1332,7 @@ class Intents(BaseFlags):
         """:class:`bool`: Whether auto moderation execution related events are enabled.
 
         This corresponds to the following events:
+
         - :func:`on_automod_action`
 
         .. versionadded:: 2.0
