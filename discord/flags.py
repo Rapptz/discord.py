@@ -974,9 +974,9 @@ class Intents(BaseFlags):
         - :meth:`Client.get_emoji`
         - :meth:`Client.get_sticker`
         - :meth:`Client.get_soundboard_sound`
-        - :meth:`Client.emojis`
-        - :meth:`Client.stickers`
-        - :meth:`Client.soundboard_sounds`
+        - :attr:`Client.emojis`
+        - :attr:`Client.stickers`
+        - :attr:`Client.soundboard_sounds`
         - :attr:`Guild.emojis`
         - :attr:`Guild.stickers`
         - :attr:`Guild.soundboard_sounds`
