@@ -1947,7 +1947,7 @@ class Group:
             then ``None`` is returned instead.
         """
 
-        self._children.pop(name, None)
+        return self._children.pop(name, None)
 
     def get_command(self, name: str, /) -> Optional[Union[Command[Any, ..., Any], Group]]:
         """Retrieves a command or group from its name.
