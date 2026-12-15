@@ -226,6 +226,10 @@ class MemberConverter(IDConverter[discord.Member]):
             lookup = argument
             predicate = lambda m: m.name == argument or m.global_name == argument or m.nick == argument
 
+        # Don't try to query for usernames longer than 32 characters (max username length)
+        if len(lookup) > 32:
+            return None
+
         members = await guild.query_members(lookup, limit=100, cache=cache)
         return discord.utils.find(predicate, members)
 
