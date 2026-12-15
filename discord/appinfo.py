@@ -375,7 +375,7 @@ class AppInfo:
 
             .. versionadded: 2.5
         reason: Optional[:class:`str`]
-            The reason for editing the application. Shows up on the audit log.
+            The reason for editing the application.
 
             .. deprecated:: 2.8
                 This parameter is deprecated and will be removed in a future version as it is
