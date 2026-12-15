@@ -320,6 +320,9 @@ class AppInfo:
 
         .. versionadded:: 2.4
 
+        .. versionchanged:: 2.8
+            Removed the ``reason`` keyword-only parameter.
+
         Parameters
         ----------
         custom_install_url: Optional[:class:`str`]
