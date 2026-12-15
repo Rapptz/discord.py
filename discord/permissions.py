@@ -326,7 +326,7 @@ class Permissions(BaseFlags):
            Added :attr:`use_soundboard`, :attr:`create_expressions` permissions.
 
         .. versionchanged:: 2.4
-            Added :attr:`send_polls`, :attr:`send_voice_messages`, attr:`use_external_sounds`,
+            Added :attr:`send_polls`, :attr:`send_voice_messages`, :attr:`use_external_sounds`,
             :attr:`use_embedded_activities`, and :attr:`use_external_apps` permissions.
 
         .. versionchanged:: 2.7
