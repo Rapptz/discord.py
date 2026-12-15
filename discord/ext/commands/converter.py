@@ -635,7 +635,7 @@ class ThreadConverter(IDConverter[discord.Thread]):
     3. Lookup by channel URL.
     4. Lookup by name.
 
-    .. versionadded: 2.0
+    .. versionadded:: 2.0
 
     .. versionchanged:: 2.4
         Add lookup by channel URL, accessed via "Copy Link" in the Discord client within channels.
