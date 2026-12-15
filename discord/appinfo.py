@@ -376,6 +376,10 @@ class AppInfo:
         reason: Optional[:class:`str`]
             The reason for editing the application. Shows up on the audit log.
 
+            .. deprecated:: 2.8
+                This parameter is deprecated and will be removed in a future version as it is
+                not used by the Discord API for this endpoint.
+
         Raises
         -------
         HTTPException
