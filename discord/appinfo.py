@@ -122,7 +122,7 @@ class AppInfo:
 
         .. versionadded:: 2.0
 
-    custom_install_url: List[:class:`str`]
+    custom_install_url: Optional[:class:`str`]
         The custom authorization URL for the application, if enabled.
 
         .. versionadded:: 2.0
