@@ -1108,7 +1108,7 @@ Polls
     Called when a :class:`Poll` gains or loses a vote. Unlike :func:`on_poll_vote_add` and :func:`on_poll_vote_remove`
     this is called regardless of the state of the internal user and message cache.
 
-    This requires :attr:`Intents.message_content` and :attr:`Intents.polls` to be enabled.
+    This requires :attr:`Intents.polls` to be enabled.
 
     .. note::
 
