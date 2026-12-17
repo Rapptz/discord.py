@@ -3094,7 +3094,7 @@ class Guild(Hashable):
 
         Creates a :class:`Sticker` for the guild.
 
-        You must have :attr:`~Permissions.manage_emojis_and_stickers` to do this.
+        You must have :attr:`~Permissions.create_expressions` to do this.
 
         .. versionadded:: 2.0
 
@@ -3297,7 +3297,7 @@ class Guild(Hashable):
 
         Creates a scheduled event for the guild.
 
-        You must have :attr:`~Permissions.manage_events` to do this.
+        You must have :attr:`~Permissions.create_events` to do this.
 
         .. versionadded:: 2.0
 
@@ -3509,7 +3509,7 @@ class Guild(Hashable):
         There is currently a limit of 50 static and animated emojis respectively per guild,
         unless the guild has the ``MORE_EMOJI`` feature which extends the limit to 200.
 
-        You must have :attr:`~Permissions.manage_emojis` to do this.
+        You must have :attr:`~Permissions.create_expressions` to do this.
 
         Parameters
         -----------
