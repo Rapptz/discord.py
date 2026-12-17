@@ -1219,7 +1219,7 @@ class FileComponent(Component):
     name: Optional[:class:`str`]
         The displayed file name, only available when received from the API.
     size: Optional[:class:`int`]
-        The file size in MiB, only available when received from the API.
+        The file size in bytes, only available when received from the API.
     """
 
     __slots__ = (
