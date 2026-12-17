@@ -583,22 +583,48 @@ class ScheduledEvent(Hashable):
         after: Optional[Snowflake] = None,
         oldest_first: bool = MISSING,
     ) -> AsyncIterator[User]:
-        """|coro|
-
-        Retrieves all :class:`User` that are subscribed to this event.
+        """Returns an :term:`asynchronous iterator` representing the users that are subscribed to this event.
 
         This requires :attr:`Intents.members` to get information about members
         other than yourself.
+
+        Examples
+        ---------
+
+        Usage ::
+
+            async for user in event.users(limit=100):
+                print(user.name)
+
+        Flattening into a list ::
+
+            users = [user async for user in event.users(limit=100)]
+            # users is now a list of User...
+
+        All parameters are optional.
+
+        Parameters
+        -----------
+        limit: Optional[:class:`int`]
+            The number of users to retrieve. If ``None``, it retrieves every user
+            subscribed to this event. Note, however, that this would make it a slow operation.
+        before: Optional[:class:`abc.Snowflake`]
+            Retrieve users before this user.
+        after: Optional[:class:`abc.Snowflake`]
+            Retrieve users after this user.
+        oldest_first: :class:`bool`
+            If set to ``True``, return users in oldest->newest order. Defaults to ``True`` if
+            ``after`` is specified, otherwise ``False``.
 
         Raises
         -------
         HTTPException
             Retrieving the members failed.
 
-        Returns
+        Yields
         --------
-        List[:class:`User`]
-            All subscribed users of this event.
+        :class:`User`
+            The user that is subscribed to this event.
         """
 
         async def _before_strategy(retrieve: int, before: Optional[Snowflake], limit: Optional[int]):
