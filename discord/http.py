@@ -461,7 +461,7 @@ class Ratelimit:
         if self.is_expired():
             self.reset()
 
-        if self._max_ratelimit_timeout is not None and self.expires is not None:
+        if self._max_ratelimit_timeout is not None and self.expires is not None and self.remaining <= 0:
             # Check if we can pre-emptively block this request for having too large of a timeout
             current_reset_after = self.expires - self._loop.time()
             if current_reset_after > self._max_ratelimit_timeout:
