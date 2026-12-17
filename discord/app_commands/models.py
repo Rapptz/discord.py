@@ -952,8 +952,8 @@ class AppCommandThread(Hashable):
 
         Returns
         --------
-        Optional[:class:`.abc.GuildChannel`]
-            The resolved guild channel or ``None`` if not found in cache.
+        Optional[:class:`~discord.Thread`]
+            The resolved thread or ``None`` if not found in cache.
         """
         guild = self._state._get_guild(self.guild_id)
         if guild is not None:
