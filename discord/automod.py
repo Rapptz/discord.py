@@ -623,7 +623,7 @@ class AutoModAction:
         self.matched_content: Optional[str] = data.get('matched_content')
 
     def __repr__(self) -> str:
-        return f'<AutoModRuleExecution rule_id={self.rule_id} action={self.action!r}>'
+        return f'<AutoModAction rule_id={self.rule_id} action={self.action!r}>'
 
     @property
     def guild(self) -> Guild:

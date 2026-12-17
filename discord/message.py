@@ -903,7 +903,7 @@ class MessageInteractionMetadata(Hashable):
             pass
 
     def __repr__(self) -> str:
-        return f'<MessageInteraction id={self.id} type={self.type!r} user={self.user!r}>'
+        return f'<MessageInteractionMetadata id={self.id} type={self.type!r} user={self.user!r}>'
 
     @property
     def created_at(self) -> datetime.datetime:
