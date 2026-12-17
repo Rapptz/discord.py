@@ -926,10 +926,6 @@ class ThreadMember(Hashable):
 
             Returns the thread member's hash.
 
-        .. describe:: str(x)
-
-            Returns the thread member's name.
-
     .. versionadded:: 2.0
 
     Attributes
