@@ -3795,7 +3795,7 @@ of :class:`enum.Enum`.
 
 .. class:: ForumLayoutType
 
-    Represents how a forum's posts are layed out in the client.
+    Represents how a forum's posts are laid out in the client.
 
     .. versionadded:: 2.2
 
