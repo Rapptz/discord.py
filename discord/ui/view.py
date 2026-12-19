@@ -66,6 +66,8 @@ from ..components import (
     ThumbnailComponent,
     Container as ContainerComponent,
     LabelComponent,
+    OverflowMenuActionItemComponent,
+    OverflowMenuComponent,
 )
 from ..utils import get as _utils_get, find as _utils_find
 
@@ -98,15 +100,16 @@ if TYPE_CHECKING:
 _log = logging.getLogger(__name__)
 
 
-def _walk_all_components(components: List[Component]) -> Iterator[Component]:
+def _walk_all_components(components: Sequence[Component]) -> Iterator[Component]:
     for item in components:
-        if isinstance(item, ActionRowComponent):
-            yield from item.children
-        elif isinstance(item, ContainerComponent):
+        if isinstance(item, (ActionRowComponent, ContainerComponent)):
             yield from _walk_all_components(item.children)
         elif isinstance(item, SectionComponent):
             yield from item.children
-            yield item.accessory
+            yield from _walk_all_components([item.accessory])
+        elif isinstance(item, OverflowMenuComponent):
+            for group in item.groups:
+                yield from group.children
         else:
             yield item
 
@@ -156,6 +159,14 @@ def _component_to_item(component: Component, parent: Optional[Item] = None) -> I
         from .label import Label
 
         item = Label.from_component(component)
+    elif isinstance(component, OverflowMenuComponent):
+        from .overflow_menu.menu import OverflowMenu
+
+        item = OverflowMenu.from_component(component)
+    elif isinstance(component, OverflowMenuActionItemComponent):
+        from .overflow_menu.action_item import OverflowMenuActionItem
+
+        item = OverflowMenuActionItem.from_component(component)
     else:
         item = Item.from_component(component)
 
@@ -247,7 +258,7 @@ class BaseView:
         else:
             self.__stopped: Optional[asyncio.Future[bool]] = loop.create_future()
 
-        self._total_children: int = len(tuple(self.walk_children()))
+        self._total_children: int = sum(child._total_count for child in self._children)
 
     def _is_layout(self) -> bool:
         return False
@@ -623,7 +634,10 @@ class BaseView:
         if self.__stopped is None or self.__stopped.done():
             return None
 
-        return asyncio.create_task(self._scheduled_task(item, interaction), name=f'discord-ui-view-dispatch-{self.id}')
+        return asyncio.create_task(
+            self._scheduled_task(item, interaction),
+            name=f'discord-ui-view-dispatch-{self.id}',
+        )
 
     def _refresh(self, components: List[Component]) -> None:
         # fmt: off
@@ -642,7 +656,10 @@ class BaseView:
             try:
                 older = old_state[custom_id]
             except KeyError:
-                _log.debug('View interaction referenced an unknown item custom_id %s. Discarding', custom_id)
+                _log.debug(
+                    'View interaction referenced an unknown item custom_id %s. Discarding',
+                    custom_id,
+                )
                 continue
             else:
                 older._refresh_component(component)
@@ -718,7 +735,7 @@ class BaseView:
             yield child
 
             if child._has_children():
-                yield from child.walk_children()  # type: ignore
+                yield from child.walk_children()
 
 
 class View(BaseView):
@@ -998,7 +1015,7 @@ class ViewStore:
         view = view_cls.from_message(interaction.message, timeout=None)
 
         base_item = _utils_find(
-            lambda i: i.type.value == component_type and getattr(i, 'custom_id', None) == custom_id,
+            lambda i: getattr(i, 'custom_id', None) == custom_id and i.type.value == component_type,
             view.walk_children(),
         )
 
@@ -1075,7 +1092,10 @@ class ViewStore:
             return
 
         if item.view is None:
-            _log.warning('View interaction referencing unknown view for item %s. Discarding', item)
+            _log.warning(
+                'View interaction referencing unknown view for item %s. Discarding',
+                item,
+            )
             return
 
         task = item.view._dispatch_item(item, interaction)
@@ -1091,7 +1111,10 @@ class ViewStore:
     ) -> None:
         modal = self._modals.get(custom_id)
         if modal is None:
-            _log.debug('Modal interaction referencing unknown custom_id %s. Discarding', custom_id)
+            _log.debug(
+                'Modal interaction referencing unknown custom_id %s. Discarding',
+                custom_id,
+            )
             return
 
         self.add_task(modal._dispatch_submit(interaction, components, resolved))

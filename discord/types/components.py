@@ -30,12 +30,13 @@ from typing_extensions import NotRequired
 from .emoji import PartialEmoji
 from .channel import ChannelType
 
-ComponentType = Literal[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 17, 18, 19, 21, 22, 23]
+ComponentType = Literal[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 17, 18, 19, 21, 22, 23, 25, 26]
 ButtonStyle = Literal[1, 2, 3, 4, 5, 6]
 TextStyle = Literal[1, 2]
 DefaultValueType = Literal['user', 'role', 'channel']
 SeparatorSpacing = Literal[1, 2]
 MediaItemLoadingState = Literal[0, 1, 2, 3]
+OverflowMenuActionItemStyle = Literal[1, 2, 3]
 
 
 class ComponentBase(TypedDict):
@@ -131,8 +132,8 @@ class SelectMenu(SelectComponent):
 
 class SectionComponent(ComponentBase):
     type: Literal[9]
-    components: List[Union[TextComponent, ButtonComponent]]
-    accessory: Component
+    components: List[SectionChildComponent]
+    accessory: SectionAccessory
 
 
 class TextComponent(ComponentBase):
@@ -234,13 +235,33 @@ class CheckboxComponent(ComponentBase):
     default: NotRequired[bool]
 
 
-ActionRowChildComponent = Union[ButtonComponent, SelectMenu, TextInput]
+class OverflowMenuComponent(ComponentBase):
+    type: Literal[25]
+    groups: List[OverflowMenuGroup]
+
+
+class OverflowMenuGroup(TypedDict):
+    label: NotRequired[str]
+    components: List[OverflowMenuActionItem]
+
+
+class OverflowMenuActionItem(ComponentBase):
+    type: Literal[26]
+    custom_id: NotRequired[str]
+    label: str
+    style: OverflowMenuActionItemStyle
+    description: NotRequired[str]
+    url: NotRequired[str]
+    emoji: NotRequired[PartialEmoji]
+    disabled: NotRequired[bool]
+
+
+ActionRowChildComponent = Union[ButtonComponent, SelectMenu, TextInput, OverflowMenuComponent]
 ContainerChildComponent = Union[
     ActionRow,
     TextComponent,
     MediaGalleryComponent,
     FileComponent,
-    SectionComponent,
     SectionComponent,
     SeparatorComponent,
     ThumbnailComponent,
@@ -253,10 +274,14 @@ LabelChildComponent = Union[
     CheckboxGroupComponent,
     CheckboxComponent,
 ]
+OverflowMenuGroupChildComponent = Union[OverflowMenuActionItem]
+SectionAccessory = Union[ButtonComponent, ThumbnailComponent, OverflowMenuComponent]
+SectionChildComponent = TextComponent
 Component = Union[
     ActionRowChildComponent,
     LabelComponent,
     LabelChildComponent,
     ContainerChildComponent,
     ContainerComponent,
+    OverflowMenuGroupChildComponent,
 ]

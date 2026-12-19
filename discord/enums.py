@@ -87,6 +87,7 @@ __all__ = (
     'MediaItemLoadingState',
     'CollectibleType',
     'NameplatePalette',
+    'OverflowMenuActionItemStyle',
 )
 
 
@@ -698,6 +699,8 @@ class ComponentType(Enum):
     radio_group = 21
     checkbox_group = 22
     checkbox = 23
+    overflow_menu = 25
+    overflow_menu_action_item = 26
 
     def __int__(self) -> int:
         return self.value
@@ -1004,6 +1007,15 @@ class NameplatePalette(Enum):
     clover = 'clover'
     lemon = 'lemon'
     white = 'white'
+
+
+class OverflowMenuActionItemStyle(Enum):
+    default = 1
+    danger = 2
+    link = 3
+
+    destructive = danger
+    url = link
 
 
 def create_unknown_value(cls: Type[E], val: Any) -> E:
