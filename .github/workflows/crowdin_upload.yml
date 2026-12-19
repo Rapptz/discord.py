@@ -9,12 +9,12 @@ jobs:
     environment: Crowdin
     name: upload
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v7
         with:
           fetch-depth: 0
 
       - name: Set up CPython 3.x
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 #v7
         with:
           python-version: 3.x
 
