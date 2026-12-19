@@ -436,7 +436,7 @@ class GuildSticker(Sticker):
         self,
         *,
         name: str = MISSING,
-        description: str = MISSING,
+        description: Optional[str] = MISSING,
         emoji: str = MISSING,
         reason: Optional[str] = None,
     ) -> GuildSticker:
