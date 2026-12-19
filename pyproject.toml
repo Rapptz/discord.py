@@ -82,6 +82,7 @@ packages = [
     "discord",
     "discord.types",
     "discord.ui",
+    "discord.ui.overflow_menu",
     "discord.webhook",
     "discord.app_commands",
     "discord.ext.commands",
