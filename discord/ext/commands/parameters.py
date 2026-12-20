@@ -220,9 +220,7 @@ def parameter(
     displayed_default: str = empty,
     displayed_name: str = empty,
 ) -> Any:
-    r"""parameter(\*, converter=..., default=..., description=..., displayed_default=..., displayed_name=...)
-
-    A way to assign custom metadata for a :class:`Command`\'s parameter.
+    r"""A way to assign custom metadata for a :class:`Command`\'s parameter.
 
     .. versionadded:: 2.0
 

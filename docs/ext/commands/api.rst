@@ -580,7 +580,7 @@ Defaults
 .. autoclass:: discord.ext.commands.Parameter()
     :members:
 
-.. autofunction:: discord.ext.commands.parameter
+.. autofunction:: discord.ext.commands.parameter(*, converter=..., default=..., description=..., displayed_default=..., displayed_name=...)
 
 .. autofunction:: discord.ext.commands.param
 
