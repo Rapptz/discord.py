@@ -275,7 +275,6 @@ class MemberConverter(IDConverter[discord.Member]):
         if not use_cache:
             if match is not None:
                 user_id = int(match.group(1))
-                result = _utils_get(ctx.message.mentions, id=user_id) if guild else None
         elif match is None:
             # not a mention...
             if guild:
