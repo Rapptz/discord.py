@@ -209,7 +209,21 @@ class MemberConverter(IDConverter[discord.Member]):
     .. deprecated:: 2.3
         Looking up users by discriminator will be removed in a future version due to
         the removal of discriminators in an API change.
+
+    Attributes
+    ------------
+    use_cache: Optional[:class:`bool`]
+        Whether to use the member cache when looking up the member.
+        When this is set to ``None``, cache will be used if `MemberCacheFlags.joined` is ``True``.
+
+        Helpful when the command needs a member object with attributes like :attr:`.Member.roles`
+        up-to-date and :attr:`.Intents.members` or :attr:`.MemberCacheFlags.joined` are disabled.
+
+        .. versionadded:: 2.8
     """
+
+    def __init__(self, *, use_cache: Optional[bool] = True) -> None:
+        self.use_cache = use_cache
 
     async def query_member_named(self, guild: discord.Guild, argument: str) -> Optional[discord.Member]:
         cache = guild._state.member_cache_flags.joined
@@ -256,8 +270,13 @@ class MemberConverter(IDConverter[discord.Member]):
         guild = ctx.guild
         result = None
         user_id = None
+        use_cache = bot._connection.member_cache_flags.joined if self.use_cache is None else self.use_cache
 
-        if match is None:
+        if not use_cache:
+            if match is not None:
+                user_id = int(match.group(1))
+                result = _utils_get(ctx.message.mentions, id=user_id) if guild else None
+        elif match is None:
             # not a mention...
             if guild:
                 result = guild.get_member_named(argument)
