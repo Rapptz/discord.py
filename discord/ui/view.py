@@ -491,7 +491,8 @@ class BaseView:
             pass
         else:
             self._add_count(-item._total_count)
-            item._update_view(None)
+            if item not in self._children:
+                item._update_view(None)
 
         return self
 
@@ -802,9 +803,13 @@ class View(BaseView):
         except ValueError:
             pass
         else:
+            rendered_row = item._rendered_row
             self.__weights.remove_item(item)
             self._add_count(-item._total_count)
-            item._update_view(None)
+            if item in self._children:
+                item._rendered_row = rendered_row
+            else:
+                item._update_view(None)
 
         return self
 
