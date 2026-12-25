@@ -118,6 +118,25 @@ def test_action_row_remove_item_clears_view_and_parent():
     assert item.view is None
     assert item.parent is None
 
+def test_container_add_item_duplicate():
+    view = discord.ui.LayoutView()
+    container = discord.ui.Container()
+    item = discord.ui.TextDisplay('test')
+    container.add_item(item)
+    view.add_item(container)
+
+    with pytest.raises(ValueError):
+        container.add_item(item)
+
+    assert len(container.children) == 1
+    assert view.total_children_count == 2
+    assert item.view is view
+    assert item.parent is container
+
+    container.remove_item(item)
+    container.add_item(item)
+    assert item in container.children
+    assert view.total_children_count == 2
 
 def test_container_remove_item_clears_view_and_parent():
     view = discord.ui.LayoutView()
