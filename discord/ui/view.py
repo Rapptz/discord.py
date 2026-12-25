@@ -491,7 +491,8 @@ class BaseView:
             pass
         else:
             self._add_count(-item._total_count)
-            item._update_view(None)
+            if item not in self._children:
+                item._update_view(None)
 
         return self
 
@@ -804,7 +805,8 @@ class View(BaseView):
         else:
             self.__weights.remove_item(item)
             self._add_count(-item._total_count)
-            item._update_view(None)
+            if item not in self._children:
+                item._update_view(None)
 
         return self
 

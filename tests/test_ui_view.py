@@ -132,6 +132,44 @@ def test_container_remove_item_clears_view_and_parent():
     assert item.parent is None
 
 
+def test_remove_duplicated_item_keeps_view():
+    view = discord.ui.View()
+    item = discord.ui.Button(label='Test')
+    view.add_item(item)
+    view.add_item(item)
+
+    view.remove_item(item)
+
+    assert item in view.children
+    assert item.view is view
+
+    view.remove_item(item)
+
+    assert view.children == []
+    assert item.view is None
+
+
+def test_remove_duplicated_item_keeps_view_and_parent():
+    view = discord.ui.LayoutView()
+    row = discord.ui.ActionRow()
+    item = discord.ui.Button(label='Test')
+    row.add_item(item)
+    row.add_item(item)
+    view.add_item(row)
+
+    row.remove_item(item)
+
+    assert item in row.children
+    assert item.view is view
+    assert item.parent is row
+
+    row.remove_item(item)
+
+    assert row.children == []
+    assert item.view is None
+    assert item.parent is None
+
+
 @pytest.mark.asyncio
 async def test_action_row_dynamic_item_swap_preserves_parent_checks():
     calls = []
