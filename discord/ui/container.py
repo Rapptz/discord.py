@@ -308,9 +308,13 @@ class Container(Item[V]):
             An :class:`Item` was not passed.
         ValueError
             Maximum number of children has been exceeded (40) for the entire view.
+            or the item has already been added to this container.
         """
         if not isinstance(item, Item):
             raise TypeError(f'expected Item not {item.__class__.__name__}')
+
+        if any(child is item for child in self._children):
+            raise ValueError('item has already been added to this container')
 
         if self._view:
             self._view._add_count(item._total_count)
