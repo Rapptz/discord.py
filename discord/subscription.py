@@ -62,7 +62,7 @@ class Subscription(Hashable):
         The status of the subscription.
     canceled_at: Optional[:class:`datetime.datetime`]
         When the subscription was canceled.
-        This is only available for subscriptions with a :attr:`status` of :attr:`SubscriptionStatus.inactive`.
+        This is only available for subscriptions with a :attr:`status` of :attr:`SubscriptionStatus.ending`.
     renewal_sku_ids: List[:class:`int`]
         The IDs of the SKUs that the user is going to be subscribed to when renewing.
     """
