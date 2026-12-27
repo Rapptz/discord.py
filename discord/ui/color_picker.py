@@ -43,11 +43,7 @@ if TYPE_CHECKING:
     from .view import BaseView
 
 
-# fmt: off
-__all__ = (
-    'ColorPicker',
-)
-# fmt: on
+__all__ = ('ColorPicker')
 
 V = TypeVar('V', bound='BaseView', covariant=True)
 
