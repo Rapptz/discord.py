@@ -2287,6 +2287,8 @@ class Client:
 
             data, state, limit = await strategy(retrieve, state, limit)
 
+            raw_count = len(data)
+
             if predicate:
                 data = filter(predicate, data)
 
@@ -2295,7 +2297,7 @@ class Client:
             for count, raw_guild in enumerate(data, 1):
                 yield Guild(state=self._connection, data=raw_guild)
 
-            if count < 200:
+            if raw_count < 200:
                 # There's no data left after this
                 break
 
