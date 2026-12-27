@@ -2659,7 +2659,6 @@ class ForumChannel(discord.abc.GuildChannel, Hashable):
         category: Optional[CategoryChannel] = ...,
         slowmode_delay: int = ...,
         default_auto_archive_duration: ThreadArchiveDuration = ...,
-        type: ChannelType = ...,
         overwrites: Mapping[OverwriteKeyT, PermissionOverwrite] = ...,
         available_tags: Sequence[ForumTag] = ...,
         default_thread_slowmode_delay: int = ...,
@@ -2695,10 +2694,6 @@ class ForumChannel(discord.abc.GuildChannel, Hashable):
         slowmode_delay: :class:`int`
             Specifies the slowmode rate limit for user in this forum, in seconds.
             A value of ``0`` disables slowmode. The maximum value possible is ``21600``.
-        type: :class:`ChannelType`
-            Change the type of this text forum. Currently, only conversion between
-            :attr:`ChannelType.text` and :attr:`ChannelType.news` is supported. This
-            is only available to guilds that contain ``NEWS`` in :attr:`Guild.features`.
         reason: Optional[:class:`str`]
             The reason for editing this forum. Shows up on the audit log.
         overwrites: :class:`Mapping`
