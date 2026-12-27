@@ -889,13 +889,15 @@ class BotBase(GroupMixin[None]):
         if help_command and help_command.cog is cog:
             help_command.cog = None
 
-        guild_ids = _retrieve_guild_ids(cog, guild, guilds)
-        if cog.__cog_app_commands_group__:
+        group = cog.__cog_app_commands_group__
+        guild_ids = _retrieve_guild_ids(group if group is not None else cog, guild, guilds)
+        if group:
+            tree_name = group.name
             if guild_ids is None:
-                self.__tree.remove_command(name)
+                self.__tree.remove_command(tree_name)
             else:
                 for guild_id in guild_ids:
-                    self.__tree.remove_command(name, guild=discord.Object(guild_id))
+                    self.__tree.remove_command(tree_name, guild=discord.Object(guild_id))
 
         await cog._eject(self, guild_ids=guild_ids)
 
