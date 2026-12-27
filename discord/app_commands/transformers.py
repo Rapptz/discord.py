@@ -376,7 +376,7 @@ class RangeTransformer(IdentityTransformer):
         min: Optional[Union[int, float]] = None,
         max: Optional[Union[int, float]] = None,
     ) -> None:
-        if min and max and min > max:
+        if min is not None and max is not None and min > max:
             raise TypeError('minimum cannot be larger than maximum')
 
         self._min: Optional[Union[int, float]] = min
