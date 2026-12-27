@@ -62,7 +62,7 @@ class ColorPicker(Item[V]):
     required: :class:`bool`
         Whether this component is required to be filled before submitting the modal.
         Defaults to ``True``.
-    default: Optional[Union[:class:`Colour`, :class:`int`]]
+    default: Optional[Union[:class:`discord.Colour`, :class:`int`]]
         The default colour selected in this color picker, if any.
     """
 
@@ -117,7 +117,7 @@ class ColorPicker(Item[V]):
 
     @property
     def value(self) -> Optional[Colour]:
-        """Optional[:class:`Colour`]: The colour selected by the user."""
+        """Optional[:class:`discord.Colour`]: The colour selected by the user."""
         return self._value
 
     @property
@@ -149,7 +149,7 @@ class ColorPicker(Item[V]):
 
     @property
     def default(self) -> Optional[Colour]:
-        """Optional[:class:`Colour`]: The default colour selected in this color picker, if any."""
+        """Optional[:class:`discord.Colour`]: The default colour selected in this color picker, if any."""
         return self._underlying.default
 
     @default.setter
