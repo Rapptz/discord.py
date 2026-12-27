@@ -760,11 +760,11 @@ class Cog(metaclass=CogMeta):
 
             if not self.__cog_app_commands_group__:
                 for command in self.__cog_app_commands__:
-                    guild_ids = guild_ids or command._guild_ids
-                    if guild_ids is None:
+                    command_guild_ids = guild_ids or command._guild_ids
+                    if command_guild_ids is None:
                         bot.tree.remove_command(command.name)
                     else:
-                        for guild_id in guild_ids:
+                        for guild_id in command_guild_ids:
                             bot.tree.remove_command(command.name, guild=discord.Object(id=guild_id))
 
             for name, method_name in self.__cog_listeners__:
