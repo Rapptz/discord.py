@@ -346,10 +346,9 @@ class Member(discord.abc.Messageable, _UserTag):
         )
 
     def __eq__(self, other: object) -> bool:
-        return isinstance(other, _UserTag) and other.id == self.id
-
-    def __ne__(self, other: object) -> bool:
-        return not self.__eq__(other)
+        if isinstance(other, _UserTag):
+            return self._user.id == other.id
+        return NotImplemented
 
     def __hash__(self) -> int:
         return hash(self._user)
