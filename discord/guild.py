@@ -4317,6 +4317,8 @@ class Guild(Hashable):
 
             data, raw_entries, state, limit = await strategy(retrieve, state, limit)
 
+            raw_count = len(raw_entries)
+
             if predicate:
                 raw_entries = filter(predicate, raw_entries)
 
@@ -4355,7 +4357,7 @@ class Guild(Hashable):
                     guild=self,
                 )
 
-            if count < 100:
+            if raw_count < 100:
                 # There's no data left after this
                 break
 
