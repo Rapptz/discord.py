@@ -45,11 +45,11 @@ def parse_hex_number(argument: str) -> Colour:
     arg = ''.join(i * 2 for i in argument) if len(argument) == 3 else argument
     try:
         value = int(arg, base=16)
-        if not (0 <= value <= 0xFFFFFF):
-            raise ValueError('hex number out of range for 24-bit colour')
     except ValueError:
         raise ValueError('invalid hex digit given') from None
     else:
+        if not (0 <= value <= 0xFFFFFF):
+            raise ValueError('hex number out of range for 24-bit colour')
         return Color(value=value)
 
 
