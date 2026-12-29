@@ -1085,10 +1085,25 @@ class SyncWebhook(BaseWebhook):
         if content is None:
             content = MISSING
 
-        if suppress_embeds or silent:
+        voice = False
+        if files is not MISSING:
+            voice_files = [f for f in files if f.voice]
+        elif file is not MISSING and file.voice:
+            voice_files = [file]
+        else:
+            voice_files = []
+        if voice_files:
+            if content is not MISSING:
+                raise TypeError('Cannot send content with a voice message')
+            if embed is not MISSING or embeds is not MISSING:
+                raise TypeError('Cannot send embeds with a voice message')
+            voice = True
+
+        if suppress_embeds or silent or voice:
             flags = MessageFlags._from_value(0)
             flags.suppress_embeds = suppress_embeds
             flags.suppress_notifications = silent
+            flags.voice = voice
         else:
             flags = MISSING
 
