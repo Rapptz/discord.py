@@ -365,7 +365,7 @@ class Context(discord.abc.Messageable, Generic[BotT]):
         restart: :class:`bool`
             Whether to start the call chain from the very beginning
             or where we left off (i.e. the command that caused the error).
-            The default is to start where we left off.
+            The default is to start from the very beginning.
 
         Raises
         -------
