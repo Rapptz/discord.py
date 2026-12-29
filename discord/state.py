@@ -732,14 +732,8 @@ class ConnectionState(Generic[ClientT]):
         else:
             self.dispatch('raw_message_edit', raw)
 
-        if 'components' in data:
-            try:
-                entity_id = int(data['interaction']['id'])  # pyright: ignore[reportTypedDictNotRequiredAccess]
-            except (KeyError, ValueError):
-                entity_id = raw.message_id
-
-            if self._view_store.is_message_tracked(entity_id):
-                self._view_store.update_from_message(entity_id, data['components'])
+        if 'components' in data and self._view_store.is_message_tracked(raw.message_id):
+            self._view_store.update_from_message(raw.message_id, data['components'])
 
     def parse_message_reaction_add(self, data: gw.MessageReactionAddEvent) -> None:
         emoji = PartialEmoji.from_dict(data['emoji'])
