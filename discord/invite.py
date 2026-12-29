@@ -64,7 +64,7 @@ if TYPE_CHECKING:
     import datetime
 
 
-class PartialInviteChannel:
+class PartialInviteChannel(Hashable):
     """Represents a "partial" invite channel.
 
     This model will be given when the user is not part of the
@@ -122,7 +122,7 @@ class PartialInviteChannel:
         return snowflake_time(self.id)
 
 
-class PartialInviteGuild:
+class PartialInviteGuild(Hashable):
     """Represents a "partial" invite guild.
 
     This model will be given when the user is not part of the

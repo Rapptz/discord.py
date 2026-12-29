@@ -31,6 +31,7 @@ from .user import BaseUser
 from .activity import BaseActivity, Spotify, create_activity
 from .invite import Invite
 from .enums import Status, try_enum
+from .mixins import Hashable
 
 if TYPE_CHECKING:
     import datetime
@@ -47,7 +48,7 @@ __all__ = (
 )
 
 
-class WidgetChannel:
+class WidgetChannel(Hashable):
     """Represents a "partial" widget channel.
 
     .. container:: operations
