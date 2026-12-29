@@ -290,7 +290,7 @@ class Asset(AssetMixin):
     def _from_cover_image(cls, state: _State, object_id: int, cover_image_hash: str) -> Self:
         return cls(
             state,
-            url=f'{cls.BASE}/app-assets/{object_id}/store/{cover_image_hash}.png?size=1024',
+            url=f'{cls.BASE}/app-icons/{object_id}/{cover_image_hash}.png?size=1024',
             key=cover_image_hash,
             animated=False,
         )
