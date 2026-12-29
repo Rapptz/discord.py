@@ -811,7 +811,7 @@ In order to customise the flag syntax we also have a few options that can be pas
         slowmode: Optional[int]
 
     # Hello there --bold True
-    class Greeting(commands.FlagConverter):
+    class Greeting(commands.FlagConverter, delimiter=' ', prefix='--'):
         text: str = commands.flag(positional=True)
         bold: bool = False
 
