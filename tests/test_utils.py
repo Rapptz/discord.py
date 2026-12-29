@@ -138,6 +138,21 @@ def test_resolve_invite(url, code):
 
 
 @pytest.mark.parametrize(
+    'invite',
+    [
+        'dpy/target-users',
+        'https://discord.gg/dpy%2Ftarget-users',
+        'discord.com/invite/..%2F..%2Fusers%2F@me',
+        'discord.gg/..',
+        'https://discord.gg/dpy%3Fwith_counts%3D0',
+    ],
+)
+def test_resolve_invite_invalid_characters(invite):
+    with pytest.raises(ValueError):
+        utils.resolve_invite(invite)
+
+
+@pytest.mark.parametrize(
     ('url', 'event_id'),
     [
         ('https://discordapp.com/invite/dpy', None),
