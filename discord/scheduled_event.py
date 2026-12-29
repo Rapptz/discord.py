@@ -162,7 +162,7 @@ class ScheduledEvent(Hashable):
         self.location: Optional[str] = data.get('location') if data else None
 
     def __repr__(self) -> str:
-        return f'<GuildScheduledEvent id={self.id} name={self.name!r} guild_id={self.guild_id!r} creator={self.creator!r}>'
+        return f'<ScheduledEvent id={self.id} name={self.name!r} guild_id={self.guild_id!r} creator={self.creator!r}>'
 
     @property
     def cover_image(self) -> Optional[Asset]:
