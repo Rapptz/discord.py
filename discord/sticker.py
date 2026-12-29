@@ -24,7 +24,6 @@ DEALINGS IN THE SOFTWARE.
 
 from __future__ import annotations
 from typing import Literal, TYPE_CHECKING, List, Optional, Tuple, Type, Union
-import unicodedata
 
 from .mixins import Hashable
 from .asset import Asset, AssetMixin
@@ -437,7 +436,7 @@ class GuildSticker(Sticker):
         self,
         *,
         name: str = MISSING,
-        description: str = MISSING,
+        description: Optional[str] = MISSING,
         emoji: str = MISSING,
         reason: Optional[str] = None,
     ) -> GuildSticker:
@@ -452,7 +451,11 @@ class GuildSticker(Sticker):
         description: Optional[:class:`str`]
             The sticker's new description. Can be ``None``.
         emoji: :class:`str`
-            The name of a unicode emoji that represents the sticker's expression.
+            The new emoji tag associated with the sticker. This corresponds to the
+            ``tags`` field in Discord's API, which is used for emoji autocomplete
+            and suggestion purposes. For correct rendering in Discord's UI, this
+            should ideally be a raw Unicode emoji or the string ID
+            of a custom emoji. Any string up to 200 characters is accepted.
         reason: :class:`str`
             The reason for editing this sticker. Shows up on the audit log.
 
@@ -477,13 +480,6 @@ class GuildSticker(Sticker):
             payload['description'] = description
 
         if emoji is not MISSING:
-            try:
-                emoji = unicodedata.name(emoji)
-            except TypeError:
-                pass
-            else:
-                emoji = emoji.replace(' ', '_')
-
             payload['tags'] = emoji
 
         data: GuildStickerPayload = await self._state.http.modify_guild_sticker(self.guild_id, self.id, payload, reason)
