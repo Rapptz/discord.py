@@ -25,6 +25,7 @@ DEALINGS IN THE SOFTWARE.
 from __future__ import annotations
 
 from typing import List, TYPE_CHECKING, Literal, Optional
+import warnings
 
 from . import utils
 from .asset import Asset
@@ -374,7 +375,11 @@ class AppInfo:
 
             .. versionadded: 2.5
         reason: Optional[:class:`str`]
-            The reason for editing the application. Shows up on the audit log.
+            The reason for editing the application.
+
+            .. deprecated:: 2.8
+                This parameter is deprecated and will be removed in a future version as it is
+                not used by the Discord API for this endpoint.
 
         Raises
         -------
@@ -489,6 +494,10 @@ class AppInfo:
         else:
             if user_install_permissions is not MISSING:
                 raise ValueError('user_install_scopes must be set if user_install_permissions is set')
+
+        if reason is not MISSING:
+            msg = 'reason is deprecated.'
+            warnings.warn(msg, DeprecationWarning, stacklevel=2)
 
         if integration_types_config:
             payload['integration_types_config'] = integration_types_config
