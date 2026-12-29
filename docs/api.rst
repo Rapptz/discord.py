@@ -3088,7 +3088,7 @@ of :class:`enum.Enum`.
 
         - ``automod_rule_name``: The name of the automod rule that was triggered.
         - ``automod_rule_trigger_type``: A :class:`AutoModRuleTriggerType` representation of the rule type that was triggered.
-        - ``channel``: The channel of the message sent by the member when they were flagged. `None` if the member was quarantined when they just joined the guild.
+        - ``channel``: The channel of the message sent by the member when they were flagged. ``None`` if the member was quarantined when they just joined the guild.
 
         When this is the action, :attr:`AuditLogEntry.changes` is empty.
 
@@ -3338,30 +3338,30 @@ of :class:`enum.Enum`.
     .. attribute:: blurple
 
         Represents the default avatar with the colour blurple.
-        See also :attr:`Colour.blurple`
+        See also :meth:`Colour.blurple`
     .. attribute:: grey
 
         Represents the default avatar with the colour grey.
-        See also :attr:`Colour.greyple`
+        See also :meth:`Colour.greyple`
     .. attribute:: gray
 
         An alias for :attr:`grey`.
     .. attribute:: green
 
         Represents the default avatar with the colour green.
-        See also :attr:`Colour.green`
+        See also :meth:`Colour.green`
     .. attribute:: orange
 
         Represents the default avatar with the colour orange.
-        See also :attr:`Colour.orange`
+        See also :meth:`Colour.orange`
     .. attribute:: red
 
         Represents the default avatar with the colour red.
-        See also :attr:`Colour.red`
+        See also :meth:`Colour.red`
     .. attribute:: pink
 
         Represents the default avatar with the colour pink.
-        See also :attr:`Colour.pink`
+        See also :meth:`Colour.pink`
 
         .. versionadded:: 2.3
 

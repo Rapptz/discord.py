@@ -253,7 +253,7 @@ class Transformer(Generic[ClientT]):
     def channel_types(self) -> List[ChannelType]:
         """List[:class:`~discord.ChannelType`]: A list of channel types that are allowed to this parameter.
 
-        Only valid if the :meth:`type` returns :attr:`~discord.AppCommandOptionType.channel`.
+        Only valid if the :attr:`type` returns :attr:`~discord.AppCommandOptionType.channel`.
 
         This must be a :obj:`property`.
 
@@ -265,7 +265,7 @@ class Transformer(Generic[ClientT]):
     def min_value(self) -> Optional[Union[int, float]]:
         """Optional[:class:`int`]: The minimum supported value for this parameter.
 
-        Only valid if the :meth:`type` returns :attr:`~discord.AppCommandOptionType.number`
+        Only valid if the :attr:`type` returns :attr:`~discord.AppCommandOptionType.number`
         :attr:`~discord.AppCommandOptionType.integer`, or :attr:`~discord.AppCommandOptionType.string`.
 
         This must be a :obj:`property`.
@@ -278,7 +278,7 @@ class Transformer(Generic[ClientT]):
     def max_value(self) -> Optional[Union[int, float]]:
         """Optional[:class:`int`]: The maximum supported value for this parameter.
 
-        Only valid if the :meth:`type` returns :attr:`~discord.AppCommandOptionType.number`
+        Only valid if the :attr:`type` returns :attr:`~discord.AppCommandOptionType.number`
         :attr:`~discord.AppCommandOptionType.integer`, or :attr:`~discord.AppCommandOptionType.string`.
 
         This must be a :obj:`property`.
@@ -291,7 +291,7 @@ class Transformer(Generic[ClientT]):
     def choices(self) -> Optional[List[Choice[Union[int, float, str]]]]:
         """Optional[List[:class:`~discord.app_commands.Choice`]]: A list of up to 25 choices that are allowed to this parameter.
 
-        Only valid if the :meth:`type` returns :attr:`~discord.AppCommandOptionType.number`
+        Only valid if the :attr:`type` returns :attr:`~discord.AppCommandOptionType.number`
         :attr:`~discord.AppCommandOptionType.integer`, or :attr:`~discord.AppCommandOptionType.string`.
 
         This must be a :obj:`property`.
@@ -336,7 +336,7 @@ class Transformer(Generic[ClientT]):
 
         .. note::
 
-            Autocomplete is only supported for options with a :meth:`~discord.app_commands.Transformer.type`
+            Autocomplete is only supported for options with a :attr:`~discord.app_commands.Transformer.type`
             of :attr:`~discord.AppCommandOptionType.string`, :attr:`~discord.AppCommandOptionType.integer`,
             or :attr:`~discord.AppCommandOptionType.number`.
 

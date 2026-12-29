@@ -167,7 +167,7 @@ class _GuildLimit(NamedTuple):
 class GuildPreview(Hashable):
     """Represents a preview of a Discord guild.
 
-        .. versionadded:: 2.5
+    .. versionadded:: 2.5
 
     .. container:: operations
 
@@ -384,7 +384,7 @@ class Guild(Hashable):
         Offline members are excluded. This is ``None`` unless the guild is obtained using
         :meth:`Client.fetch_guild` or :meth:`Client.fetch_guilds` with ``with_counts=True``.
 
-        .. versionchanged:: 2.0
+        .. versionadded:: 2.0
     premium_progress_bar_enabled: :class:`bool`
         Indicates if the guild has premium AKA server boost level progress bar enabled.
 
@@ -2456,7 +2456,7 @@ class Guild(Hashable):
 
     async def fetch_members(self, *, limit: Optional[int] = 1000, after: SnowflakeTime = MISSING) -> AsyncIterator[Member]:
         """Retrieves an :term:`asynchronous iterator` that enables receiving the guild's members. In order to use this,
-        :meth:`Intents.members` must be enabled.
+        :attr:`Intents.members` must be enabled.
 
         .. note::
 
@@ -3609,7 +3609,7 @@ class Guild(Hashable):
 
         .. note::
 
-            This method is an API call. For general usage, consider :attr:`get_role` instead.
+            This method is an API call. For general usage, consider :meth:`get_role` instead.
 
         Parameters
         ----------
@@ -3931,7 +3931,7 @@ class Guild(Hashable):
     ) -> WelcomeScreen:
         """|coro|
 
-        A shorthand method of :attr:`WelcomeScreen.edit` without needing
+        A shorthand method of :meth:`WelcomeScreen.edit` without needing
         to fetch the welcome screen beforehand.
 
         The guild must have ``COMMUNITY`` in :attr:`~Guild.features`.
@@ -4393,7 +4393,7 @@ class Guild(Hashable):
     ) -> None:
         """|coro|
 
-        Edits the widget of the guild. This can also be done with :attr:`~Guild.edit`.
+        Edits the widget of the guild. This can also be done with :meth:`~Guild.edit`.
 
         You must have :attr:`~Permissions.manage_guild` to do this.
 
@@ -4428,7 +4428,7 @@ class Guild(Hashable):
         """|coro|
 
         Requests all members that belong to this guild. In order to use this,
-        :meth:`Intents.members` must be enabled.
+        :attr:`Intents.members` must be enabled.
 
         This is a websocket operation and can be slow.
 
@@ -4776,7 +4776,7 @@ class Guild(Hashable):
 
         .. note::
 
-            This method is an API call. For general usage, consider :attr:`get_soundboard_sound` instead.
+            This method is an API call. For general usage, consider :meth:`get_soundboard_sound` instead.
 
         Raises
         -------

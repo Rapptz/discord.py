@@ -359,20 +359,20 @@ class AppInfo:
             The new list of :ddocs:`OAuth2 scopes <topics/oauth2#shared-resources-oauth2-scopes>` of
             the default guild installation context. Can be ``None`` to remove the scopes.
 
-            .. versionadded: 2.5
+            .. versionadded:: 2.5
         guild_install_permissions: Optional[:class:`Permissions`]
             The new permissions of the default guild installation context. Can be ``None`` to remove the permissions.
 
-            .. versionadded: 2.5
+            .. versionadded:: 2.5
         user_install_scopes: Optional[List[:class:`str`]]
             The new list of :ddocs:`OAuth2 scopes <topics/oauth2#shared-resources-oauth2-scopes>` of
             the default user installation context. Can be ``None`` to remove the scopes.
 
-            .. versionadded: 2.5
+            .. versionadded:: 2.5
         user_install_permissions: Optional[:class:`Permissions`]
             The new permissions of the default user installation context. Can be ``None`` to remove the permissions.
 
-            .. versionadded: 2.5
+            .. versionadded:: 2.5
         reason: Optional[:class:`str`]
             The reason for editing the application. Shows up on the audit log.
 

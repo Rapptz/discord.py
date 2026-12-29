@@ -298,7 +298,7 @@ class Invite(Hashable):
     type: :class:`InviteType`
         The type of the invite.
 
-        .. versionadded: 2.4
+        .. versionadded:: 2.4
     max_age: Optional[:class:`int`]
         How long before the invite expires in seconds.
         A value of ``0`` indicates that it doesn't expire.

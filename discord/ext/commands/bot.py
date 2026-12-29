@@ -114,9 +114,9 @@ def when_mentioned(bot: _Bot, msg: Message, /) -> List[str]:
 
     These are meant to be passed into the :attr:`.Bot.command_prefix` attribute.
 
-        .. versionchanged:: 2.0
+    .. versionchanged:: 2.0
 
-            ``bot`` and ``msg`` parameters are now positional-only.
+        ``bot`` and ``msg`` parameters are now positional-only.
     """
     # bot.user will never be None when this is called
     return [f'<@{bot.user.id}> ', f'<@!{bot.user.id}> ']  # type: ignore
