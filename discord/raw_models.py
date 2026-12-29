@@ -244,7 +244,7 @@ class RawReactionActionEvent(_RawReprMixin):
         self.member: Optional[Member] = None
         self.message_author_id: Optional[int] = _get_as_snowflake(data, 'message_author_id')
         self.burst: bool = data.get('burst', False)
-        self.burst_colours: List[Colour] = [Colour.from_str(c) for c in data.get('burst_colours', [])]
+        self.burst_colours: List[Colour] = [Colour.from_str(c) for c in data.get('burst_colors', [])]
         self.type: ReactionType = try_enum(ReactionType, data['type'])
 
         try:
