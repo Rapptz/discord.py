@@ -946,6 +946,7 @@ class ConnectionState(Generic[ClientT]):
             return
 
         last_pin = utils.parse_time(data.get('last_pin_timestamp'))
+
         if hasattr(channel, 'last_pin_timestamp'):
             channel.last_pin_timestamp = last_pin
 
