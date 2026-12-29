@@ -5,6 +5,14 @@ on:
     - cron: '0 18 * * 1'
   workflow_dispatch:
 
+permissions:
+  contents: read
+  pull-requests: write # required to open a PR
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.run_id }}
+  cancel-in-progress: true
+
 jobs:
   check-environment:
     runs-on: ubuntu-latest
