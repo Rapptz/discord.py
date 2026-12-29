@@ -570,7 +570,7 @@ class Colour:
     def light_embed(cls) -> Self:
         """A factory method that returns a :class:`Colour` with a value of ``0xFFFFFF``.
 
-        .. colour:: #EEEFF1
+        .. colour:: #FFFFFF
 
         .. versionadded:: 2.2
 
