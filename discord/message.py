@@ -832,7 +832,7 @@ class MessageInteractionMetadata(Hashable):
     interacted_message_id: Optional[:class:`int`]
         The ID of the message that contains the interactive components, if applicable.
     modal_interaction: Optional[:class:`.MessageInteractionMetadata`]
-        The metadata of the modal submit interaction that triggered this interaction, if applicable.
+        The metadata of the interaction that opened the modal, for modal submit interactions.
     target_user: Optional[:class:`User`]
         The user the command was run on, only applicable to user context menus.
 
