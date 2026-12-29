@@ -2251,6 +2251,8 @@ class HTTPClient:
             'name',
             'description',
             'options',
+            'default_member_permissions',
+            'dm_permission',
         )
         payload = {k: v for k, v in payload.items() if k in valid_keys}
         r = Route(
@@ -2329,6 +2331,7 @@ class HTTPClient:
             'name',
             'description',
             'options',
+            'default_member_permissions',
         )
         payload = {k: v for k, v in payload.items() if k in valid_keys}
         r = Route(
