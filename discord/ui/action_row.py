@@ -24,12 +24,12 @@ DEALINGS IN THE SOFTWARE.
 
 from __future__ import annotations
 
+import copy
 from typing import (
     TYPE_CHECKING,
     Any,
     Callable,
     ClassVar,
-    Coroutine,
     Dict,
     Generator,
     List,
@@ -42,7 +42,7 @@ from typing import (
     overload,
 )
 
-from .item import Item, ContainedItemCallbackType as ItemCallbackType
+from .item import Item, ContainedItemCallbackType as ItemCallbackType, _ItemCallback
 from .button import Button, button as _button
 from .select import select as _select, Select, UserSelect, RoleSelect, ChannelSelect, MentionableSelect
 from ..components import ActionRow as ActionRowComponent
@@ -65,7 +65,6 @@ if TYPE_CHECKING:
     )
     from ..emoji import Emoji
     from ..components import SelectOption
-    from ..interactions import Interaction
     from .container import Container
     from .dynamic import DynamicItem
 
@@ -75,18 +74,6 @@ S = TypeVar('S', bound=Union['ActionRow', 'Container', 'LayoutView'], covariant=
 V = TypeVar('V', bound='LayoutView', covariant=True)
 
 __all__ = ('ActionRow',)
-
-
-class _ActionRowCallback:
-    __slots__ = ('row', 'callback', 'item')
-
-    def __init__(self, callback: ItemCallbackType[S, Any], row: ActionRow, item: Item[Any]) -> None:
-        self.callback: ItemCallbackType[Any, Any] = callback
-        self.row: ActionRow = row
-        self.item: Item[Any] = item
-
-    def __call__(self, interaction: Interaction) -> Coroutine[Any, Any, Any]:
-        return self.callback(self.row, interaction, self.item)
 
 
 class ActionRow(Item[V]):
@@ -143,8 +130,9 @@ class ActionRow(Item[V]):
     ) -> None:
         super().__init__()
         self._children: List[Item[V]] = self._init_children()
-        self._children.extend(children)
         self._weight: int = sum(i.width for i in self._children)
+        for child in children:
+            self.add_item(child)
 
         if self._weight > 5:
             raise ValueError('maximum number of children exceeded')
@@ -173,8 +161,8 @@ class ActionRow(Item[V]):
 
         for func in self.__action_row_children_items__:
             item: Item = func.__discord_ui_model_type__(**func.__discord_ui_model_kwargs__)
-            item.callback = _ActionRowCallback(func, self, item)  # type: ignore
-            item._parent = getattr(func, '__discord_ui_parent__', self)
+            item.callback = _ItemCallback(func, self, item)  # type: ignore
+            item._parent = self
             setattr(self, func.__name__, item)
             children.append(item)
         return children
@@ -183,6 +171,23 @@ class ActionRow(Item[V]):
         self._view = view
         for child in self._children:
             child._view = view
+
+    def copy(self) -> ActionRow[V]:
+        new = copy.copy(self)
+        children = []
+        for child in new._children:
+            newch = child.copy()
+            newch._parent = new
+            if isinstance(newch.callback, _ItemCallback):
+                newch.callback.parent = new
+            children.append(newch)
+        new._children = children
+        new._parent = self._parent
+        new._update_view(self.view)
+        return new
+
+    def __deepcopy__(self, memo) -> ActionRow[V]:
+        return self.copy()
 
     def _has_children(self):
         return True
@@ -198,6 +203,9 @@ class ActionRow(Item[V]):
     def _swap_item(self, base: Item, new: DynamicItem, custom_id: str) -> None:
         child_index = self._children.index(base)
         self._children[child_index] = new  # type: ignore
+        base._detach_view()
+        new._update_view(self.view)
+        new._parent = self
 
     @property
     def width(self):
@@ -227,8 +235,7 @@ class ActionRow(Item[V]):
             An item in the action row.
         """
 
-        for child in self.children:
-            yield child
+        yield from self.children
 
     def content_length(self) -> int:
         """:class:`int`: Returns the total length of all text content in this action row."""
@@ -256,21 +263,21 @@ class ActionRow(Item[V]):
             or (40) for the entire view.
         """
 
+        if not isinstance(item, Item):
+            raise TypeError(f'expected Item not {item.__class__.__name__}')
+
         if (self._weight + item.width) > 5:
             raise ValueError('maximum number of children exceeded')
 
         if len(self._children) >= 5:
             raise ValueError('maximum number of children exceeded')
 
-        if not isinstance(item, Item):
-            raise TypeError(f'expected Item not {item.__class__.__name__}')
-
         if self._view:
             self._view._add_count(1)
 
         item._update_view(self.view)
         item._parent = self
-        self._weight += 1
+        self._weight += item.width
         self._children.append(item)
 
         return self
@@ -294,7 +301,8 @@ class ActionRow(Item[V]):
         else:
             if self._view:
                 self._view._add_count(-1)
-            self._weight -= 1
+            self._weight -= item.width
+            item._detach_view()
 
         return self
 
@@ -326,6 +334,8 @@ class ActionRow(Item[V]):
         """
         if self._view:
             self._view._add_count(-len(self._children))
+        for item in self._children:
+            item._detach_view()
         self._children.clear()
         self._weight = 0
         return self
@@ -363,7 +373,7 @@ class ActionRow(Item[V]):
 
             Buttons with a URL or a SKU cannot be created with this function.
             Consider creating a :class:`Button` manually and adding it via
-            :meth:`ActionRow.add_item` instead. This is beacuse these buttons
+            :meth:`ActionRow.add_item` instead. This is because these buttons
             cannot have a callback associated with them since Discord does not
             do any processing with them.
 
@@ -374,7 +384,7 @@ class ActionRow(Item[V]):
             Can only be up to 80 characters.
         custom_id: Optional[:class:`str`]
             The ID of the button that gets received during an interaction.
-            It is recommended to not set this parameters to prevent conflicts.
+            It is recommended to not set this parameter to prevent conflicts.
             Can only be up to 100 characters.
         style: :class:`.ButtonStyle`
             The style of the button. Defaults to :attr:`.ButtonStyle.grey`.

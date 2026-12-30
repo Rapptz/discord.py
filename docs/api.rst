@@ -240,7 +240,7 @@ AutoMod
 
 .. function:: on_automod_rule_create(rule)
 
-    Called when a :class:`AutoModRule` is created.
+    Called when an :class:`AutoModRule` is created.
     You must have :attr:`~Permissions.manage_guild` to receive this.
 
     This requires :attr:`Intents.auto_moderation_configuration` to be enabled.
@@ -252,7 +252,7 @@ AutoMod
 
 .. function:: on_automod_rule_update(rule)
 
-    Called when a :class:`AutoModRule` is updated.
+    Called when an :class:`AutoModRule` is updated.
     You must have :attr:`~Permissions.manage_guild` to receive this.
 
     This requires :attr:`Intents.auto_moderation_configuration` to be enabled.
@@ -264,7 +264,7 @@ AutoMod
 
 .. function:: on_automod_rule_delete(rule)
 
-    Called when a :class:`AutoModRule` is deleted.
+    Called when an :class:`AutoModRule` is deleted.
     You must have :attr:`~Permissions.manage_guild` to receive this.
 
     This requires :attr:`Intents.auto_moderation_configuration` to be enabled.
@@ -276,7 +276,7 @@ AutoMod
 
 .. function:: on_automod_action(execution)
 
-    Called when a :class:`AutoModAction` is created/performed.
+    Called when an :class:`AutoModAction` is created/performed.
     You must have :attr:`~Permissions.manage_guild` to receive this.
 
     This requires :attr:`Intents.auto_moderation_execution` to be enabled.
@@ -874,6 +874,7 @@ Members
     - avatar
     - username
     - discriminator
+    - primary guild
 
     This requires :attr:`Intents.members` to be enabled.
 
@@ -1731,6 +1732,15 @@ of :class:`enum.Enum`.
 
           Checks if two messages are not equal.
 
+    .. method:: is_deletable()
+
+        Checks if the message type is deletable, as some system messages cannot be deleted.
+
+        .. versionadded:: 2.7
+
+        :return: A boolean denoting if the message type is deletable.
+        :rtype: :class:`bool`
+
     .. attribute:: default
 
         The default message type. This is the same as regular messages.
@@ -1923,6 +1933,14 @@ of :class:`enum.Enum`.
     .. attribute:: poll_result
 
         The system message sent when a poll has closed.
+
+        .. versionadded:: 2.5
+
+    .. attribute:: emoji_added
+
+        The system message sent when a custom emoji is added to the guild.
+
+        .. versionadded:: 2.7
 
 .. class:: UserFlags
 
@@ -2815,6 +2833,7 @@ of :class:`enum.Enum`.
         which was created.
 
         Possible attributes for :class:`AuditLogDiff`:
+
         - :attr:`~AuditLogDiff.name`
         - :attr:`~AuditLogDiff.channel`
         - :attr:`~AuditLogDiff.description`
@@ -2827,13 +2846,14 @@ of :class:`enum.Enum`.
 
     .. attribute:: scheduled_event_update
 
-        A scheduled event was created.
+        A scheduled event was updated.
 
         When this is the action, the type of :attr:`~AuditLogEntry.target` is
         the :class:`ScheduledEvent` or :class:`Object` with the ID of the event
         which was updated.
 
         Possible attributes for :class:`AuditLogDiff`:
+
         - :attr:`~AuditLogDiff.name`
         - :attr:`~AuditLogDiff.channel`
         - :attr:`~AuditLogDiff.description`
@@ -2846,13 +2866,14 @@ of :class:`enum.Enum`.
 
     .. attribute:: scheduled_event_delete
 
-        A scheduled event was created.
+        A scheduled event was deleted.
 
         When this is the action, the type of :attr:`~AuditLogEntry.target` is
         the :class:`ScheduledEvent` or :class:`Object` with the ID of the event
         which was deleted.
 
         Possible attributes for :class:`AuditLogDiff`:
+
         - :attr:`~AuditLogDiff.name`
         - :attr:`~AuditLogDiff.channel`
         - :attr:`~AuditLogDiff.description`
@@ -3063,10 +3084,11 @@ of :class:`enum.Enum`.
         a :class:`Member` with the ID of the person who triggered the automod rule.
 
         When this is the action, the type of :attr:`~AuditLogEntry.extra` is
-        set to an unspecified proxy object with 2 attributes:
+        set to an unspecified proxy object with 3 attributes:
 
         - ``automod_rule_name``: The name of the automod rule that was triggered.
         - ``automod_rule_trigger_type``: A :class:`AutoModRuleTriggerType` representation of the rule type that was triggered.
+        - ``channel``: The channel of the message sent by the member when they were flagged. `None` if the member was quarantined when they just joined the guild.
 
         When this is the action, :attr:`AuditLogEntry.changes` is empty.
 
@@ -3962,7 +3984,7 @@ of :class:`enum.Enum`.
 
 .. class:: SubscriptionStatus
 
-    Represents the status of an subscription.
+    Represents the status of a subscription.
 
     .. versionadded:: 2.5
 
@@ -5511,6 +5533,7 @@ CategoryChannel
 .. autoclass:: CategoryChannel()
     :members:
     :inherited-members:
+    :exclude-members: category
 
 DMChannel
 ~~~~~~~~~
@@ -6281,6 +6304,8 @@ The following exceptions are thrown by the library.
 
 .. autoexception:: MissingApplicationID
 
+.. autoexception:: FFmpegProcessError
+
 .. autoexception:: discord.opus.OpusError
 
 .. autoexception:: discord.opus.OpusNotLoaded
@@ -6299,6 +6324,7 @@ Exception Hierarchy
                 - :exc:`PrivilegedIntentsRequired`
                 - :exc:`InteractionResponded`
                 - :exc:`MissingApplicationID`
+                - :exc:`FFmpegProcessError`
             - :exc:`GatewayNotFound`
             - :exc:`HTTPException`
                 - :exc:`Forbidden`
