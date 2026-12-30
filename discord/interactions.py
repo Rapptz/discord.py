@@ -1064,6 +1064,8 @@ class InteractionResponse(Generic[ClientT]):
         else:
             voice_files = []
         if voice_files:
+            if len(voice_files) > 1:
+                raise TypeError('Can only send a single voice message file')
             if content is not None:
                 raise TypeError('Cannot send content with a voice message')
             if embed is not MISSING or embeds is not MISSING:
