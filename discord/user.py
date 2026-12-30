@@ -72,7 +72,7 @@ class DisplayNameStyle:
     effect: :class:`DisplayNameEffect`
         The applied effect.
     colors: List[:class:`Colour`]
-        The colors used in the effect. Max of 2.
+        The colors used in the effect. Max of 5.
     """
 
     def __init__(self, *, data: DisplayNameStylePayload) -> None:

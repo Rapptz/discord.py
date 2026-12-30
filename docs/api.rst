@@ -4159,18 +4159,10 @@ of :class:`enum.Enum`.
     Represents the available fonts for a user display name style.
 
     .. versionadded:: 2.8
-        
+
     .. attribute:: default
 
         The default font is used.
-
-    .. attribute:: bangers
-
-        The 'Bangers' font is used.
-
-    .. attribute:: bio_rhyme
-
-        The 'BioRhyme' font is used.
 
     .. attribute:: cherry_bomb
 
@@ -4179,10 +4171,6 @@ of :class:`enum.Enum`.
     .. attribute:: chicle
 
         The 'Chicle' font is used.
-
-    .. attribute:: compagnon
-
-        The 'Compagnon' font is used.
 
     .. attribute:: museo_moderno
 
@@ -4196,10 +4184,6 @@ of :class:`enum.Enum`.
 
         The 'Pixelify' font is used.
 
-    .. attribute:: ribes
-
-        The 'Ribes' font is used.
-
     .. attribute:: sinistre
 
         The 'Sinistre' font is used.
@@ -4207,6 +4191,22 @@ of :class:`enum.Enum`.
     .. attribute:: zilla_slab
 
         The 'Zilla Slab' font is used.
+
+    .. attribute:: playpen_sans
+
+        The 'Monkey Bars' font is used.
+
+    .. attribute:: orbitron
+
+        The 'Mainframe' font is used.
+
+    .. attribute:: new_rocker
+
+        The 'Headbang' font is used.
+
+    .. attribute:: kalam
+
+        The 'Journal' font is used.
 
 .. class:: DisplayNameEffect
 
@@ -4233,9 +4233,18 @@ of :class:`enum.Enum`.
     .. attribute:: pop
 
         A coloured dropshadow is shown.
+
     .. attribute:: glow
-    
+
         An alternative for the gradient style is used.
+
+    .. attribute:: prism
+
+        There is a five colour gradient using all colors provided that moves horizontally.
+
+    .. attribute:: gummy
+
+        There is pattern with four colors that squashes and stretches.
     
 
 .. _discord-api-audit-logs:

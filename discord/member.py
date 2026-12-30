@@ -331,7 +331,7 @@ class Member(discord.abc.Messageable, _UserTag):
         self._permissions: Optional[int]
         self._flags: int = data['flags']
         self._avatar_decoration_data: Optional[AvatarDecorationData] = data.get('avatar_decoration_data')
-        self._display_name_style: Optional[DisplayNameStylePayload] = data.get('display_name_style')
+        self._display_name_style: Optional[DisplayNameStylePayload] = data.get('display_name_styles')
         try:
             self._permissions = int(data['permissions'])  # pyright: ignore[reportTypedDictNotRequiredAccess]
         except KeyError:
@@ -442,7 +442,7 @@ class Member(discord.abc.Messageable, _UserTag):
         self._banner = data.get('banner')
         self._flags = data.get('flags', 0)
         self._avatar_decoration_data = data.get('avatar_decoration_data')
-        self._display_name_style = data.get('display_name_style')
+        self._display_name_style = data.get('display_name_styles')
 
     def _presence_update(self, raw: RawPresenceUpdateEvent, user: UserPayload) -> Optional[Tuple[User, User]]:
         self.activities = raw.activities
@@ -466,7 +466,7 @@ class Member(discord.abc.Messageable, _UserTag):
 
         decoration_payload = user.get('avatar_decoration_data')
         primary_guild_payload = user.get('primary_guild', None)
-        display_name_style_payload = user.get('display_name_style', None)
+        display_name_style_payload = user.get('display_name_styles', None)
         # These keys seem to always be available
         modified = (
             user['username'],
@@ -955,7 +955,7 @@ class Member(discord.abc.Messageable, _UserTag):
 
             .. versionadded:: 2.8
         display_name_colors: Optional[List[Union[:class:`Colour`, :class:`int`]]]
-            A list of up to 2 colors that will be used for the member's display name
+            A list of between 1 and 5 colors that will be used for the member's display name
             gradient. This can only be set when editing the bot's own member.
             Use ``None`` to remove the display name colors.
 
@@ -1021,8 +1021,18 @@ class Member(discord.abc.Messageable, _UserTag):
             ]
 
         if not me and self_payload:
-            only_fields = {'avatar', 'banner', 'bio', 'display_name_font', 'display_name_effect', 'display_name_colors'}
-            current_fields = utils._human_join(list(only_fields.intersection(set(self_payload.keys()))), final='and')
+            only_fields = {
+                'avatar',
+                'banner',
+                'bio',
+                'display_name_font_id',
+                'display_name_effect_id',
+                'display_name_colors',
+            }
+            current_fields = utils._human_join(
+                [field.replace('_id', '') for field in only_fields.intersection(set(self_payload.keys()))],
+                final='and',
+            )
             raise ValueError(f"Editing {current_fields} can only happen when editing the bot's own member.")
 
         if deafen is not MISSING:
