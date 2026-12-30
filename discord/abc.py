@@ -204,7 +204,7 @@ async def _purge_helper(
         if message.id < minimum_time:
             # older than 14 days old
             if count == 1:
-                await ret[-1].delete()
+                await _single_delete_strategy(ret[-1:], reason=reason)
             elif count >= 2:
                 to_delete = ret[-count:]
                 await strategy(to_delete, reason=reason)
@@ -222,7 +222,7 @@ async def _purge_helper(
         await strategy(to_delete, reason=reason)
     elif count == 1:
         # delete a single message
-        await ret[-1].delete()
+        await _single_delete_strategy(ret[-1:], reason=reason)
 
     return ret
 
