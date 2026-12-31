@@ -140,7 +140,7 @@ class ScheduledEvent(Hashable):
         self.entity_type: EntityType = try_enum(EntityType, data['entity_type'])
         self.entity_id: Optional[int] = _get_as_snowflake(data, 'entity_id')
         self.start_time: datetime = parse_time(data['scheduled_start_time'])
-        self.privacy_level: PrivacyLevel = try_enum(PrivacyLevel, data['status'])
+        self.privacy_level: PrivacyLevel = try_enum(PrivacyLevel, data['privacy_level'])
         self.status: EventStatus = try_enum(EventStatus, data['status'])
         self._cover_image: Optional[str] = data.get('image', None)
         self.user_count: int = data.get('user_count', 0)
