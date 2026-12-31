@@ -47,10 +47,10 @@ if TYPE_CHECKING:
 
     _State = Union[ConnectionState, _WebhookState]
 
-    ValidStaticFormatTypes = Literal['webp', 'jpeg', 'jpg', 'png']
-    ValidAssetFormatTypes = Literal['webp', 'jpeg', 'jpg', 'png', 'gif']
+    ValidStaticFormatTypes = Literal['webp', 'jpeg', 'jpg', 'png', 'avif']
+    ValidAssetFormatTypes = Literal['webp', 'jpeg', 'jpg', 'png', 'avif', 'gif']
 
-VALID_STATIC_FORMATS = frozenset({'jpeg', 'jpg', 'webp', 'png'})
+VALID_STATIC_FORMATS = frozenset({'jpeg', 'jpg', 'webp', 'png', 'avif'})
 VALID_ASSET_FORMATS = VALID_STATIC_FORMATS | {'gif'}
 
 
@@ -234,7 +234,7 @@ class Asset(AssetMixin):
         query: Dict[str, str] = {}
         if size is not None:
             query['size'] = str(size)
-        if animated and format == 'webp':
+        if animated and format in ('webp', 'avif'):
             query['animated'] = 'true'
 
         parsed = yarl.URL(url)
@@ -455,19 +455,22 @@ class Asset(AssetMixin):
             This function will now raise :exc:`ValueError` instead of
             ``InvalidArgument``.
 
+        .. versionchanged:: 2.8
+            Added support for the ``avif`` format.
+
         Parameters
         -----------
         size: :class:`int`
             The new size of the asset.
         format: :class:`str`
             The new format to change it to. Must be either
-            'webp', 'jpeg', 'jpg', 'png', or 'gif' if it's animated.
+            'webp', 'jpeg', 'jpg', 'png', 'avif', or 'gif' if it's animated.
 
             .. note::
                 If the asset is animated, consider using `webp` for the most compatibility.
         static_format: :class:`str`
             The new format to change it to if the asset isn't animated.
-            Must be either 'webp', 'jpeg', 'jpg', or 'png'.
+            Must be either 'webp', 'jpeg', 'jpg', 'png', or 'avif'.
 
         Raises
         -------
@@ -554,6 +557,9 @@ class Asset(AssetMixin):
             This function will now raise :exc:`ValueError` instead of
             ``InvalidArgument``.
 
+        .. versionchanged:: 2.8
+            Added support for the ``avif`` format.
+
         Parameters
         ------------
         format: :class:`str`
@@ -598,6 +604,9 @@ class Asset(AssetMixin):
         .. versionchanged:: 2.0
             This function will now raise :exc:`ValueError` instead of
             ``InvalidArgument``.
+
+        .. versionchanged:: 2.8
+            Added support for the ``avif`` format.
 
         Parameters
         ------------
