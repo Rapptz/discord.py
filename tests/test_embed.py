@@ -256,6 +256,35 @@ def test_embed_from_dict():
     assert embed.timestamp is not None and embed.timestamp.isoformat() == '2024-07-03T12:34:56+00:00'
 
 
+def test_embed_audio():
+    data = {
+        'type': 'audio',
+        'audio': {
+            'url': 'https://example.com/audio.mp3',
+            'proxy_url': 'https://proxy.example.com/audio.mp3',
+            'content_type': 'audio/mpeg',
+            'description': 'Test Audio',
+        },
+    }
+    embed = discord.Embed.from_dict(data)
+    assert embed.type == 'audio'
+    assert embed.audio.url == 'https://example.com/audio.mp3'
+    assert embed.audio.proxy_url == 'https://proxy.example.com/audio.mp3'
+    assert embed.audio.content_type == 'audio/mpeg'
+    assert embed.audio.description == 'Test Audio'
+    assert bool(embed) is True
+    assert embed.to_dict() == {**data, 'flags': 0}
+    assert embed.copy() == embed
+    assert embed != discord.Embed.from_dict({'type': 'audio'})
+
+
+def test_embed_audio_empty():
+    embed = discord.Embed()
+    assert not embed.audio
+    assert embed.audio.url is None
+    assert 'audio' not in embed.to_dict()
+
+
 @pytest.mark.parametrize(
     ('value'),
     [

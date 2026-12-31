@@ -97,6 +97,12 @@ if TYPE_CHECKING:
         placeholder: Optional[str]
         placeholder_version: Optional[int]
 
+    class _EmbedAudioProxy(Protocol):
+        url: Optional[str]
+        proxy_url: Optional[str]
+        content_type: Optional[str]
+        description: Optional[str]
+
     class _EmbedProviderProxy(Protocol):
         name: Optional[str]
         url: Optional[str]
@@ -173,6 +179,7 @@ class Embed:
         '_image',
         '_thumbnail',
         '_video',
+        '_audio',
         '_provider',
         '_author',
         '_fields',
@@ -254,7 +261,7 @@ class Embed:
         except KeyError:
             pass
 
-        for attr in ('thumbnail', 'video', 'provider', 'author', 'fields', 'image', 'footer'):
+        for attr in ('thumbnail', 'video', 'audio', 'provider', 'author', 'fields', 'image', 'footer'):
             try:
                 value = data[attr]
             except KeyError:
@@ -304,6 +311,7 @@ class Embed:
                 self.image,
                 self.provider,
                 self.video,
+                self.audio,
             )
         )
 
@@ -322,6 +330,7 @@ class Embed:
             and self.image == other.image
             and self.provider == other.provider
             and self.video == other.video
+            and self.audio == other.audio
             and self._flags == other._flags
         )
 
@@ -535,6 +544,24 @@ class Embed:
         """
         # Lying to the type checker for better developer UX.
         return EmbedMediaProxy(getattr(self, '_video', {}))  # type: ignore
+
+    @property
+    def audio(self) -> _EmbedAudioProxy:
+        """Returns an ``EmbedProxy`` denoting the audio contents.
+
+        Possible attributes include:
+
+        - ``url`` for the audio URL.
+        - ``proxy_url`` for the proxied audio URL.
+        - ``content_type`` for the audio's media type.
+        - ``description`` for the audio description.
+
+        If the attribute has no value then ``None`` is returned.
+
+        .. versionadded:: 2.8
+        """
+        # Lying to the type checker for better developer UX.
+        return EmbedProxy(getattr(self, '_audio', {}))  # type: ignore
 
     @property
     def provider(self) -> _EmbedProviderProxy:
