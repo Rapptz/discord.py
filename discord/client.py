@@ -732,9 +732,10 @@ class Client:
             except ReconnectWebSocket as e:
                 _log.debug('Got a request to %s the websocket.', e.op)
                 self.dispatch('disconnect')
-                ws_params.update(sequence=self.ws.sequence, resume=e.resume, session=self.ws.session_id)
-                if e.resume:
-                    ws_params['gateway'] = self.ws.gateway
+                if self.ws is not None:
+                    ws_params.update(sequence=self.ws.sequence, resume=e.resume, session=self.ws.session_id)
+                    if e.resume:
+                        ws_params['gateway'] = self.ws.gateway
                 continue
             except (
                 OSError,
@@ -756,7 +757,7 @@ class Client:
                     return
 
                 # If we get connection reset by peer then try to RESUME
-                if isinstance(exc, OSError) and exc.errno in (54, 10054):
+                if isinstance(exc, OSError) and exc.errno in (54, 10054) and self.ws is not None:
                     ws_params.update(
                         sequence=self.ws.sequence,
                         gateway=self.ws.gateway,
@@ -783,12 +784,13 @@ class Client:
                 # Always try to RESUME the connection
                 # If the connection is not RESUME-able then the gateway will invalidate the session.
                 # This is apparently what the official Discord client does.
-                ws_params.update(
-                    sequence=self.ws.sequence,
-                    gateway=self.ws.gateway,
-                    resume=True,
-                    session=self.ws.session_id,
-                )
+                if self.ws is not None:
+                    ws_params.update(
+                        sequence=self.ws.sequence,
+                        gateway=self.ws.gateway,
+                        resume=True,
+                        session=self.ws.session_id,
+                    )
 
     async def close(self) -> None:
         """|coro|
