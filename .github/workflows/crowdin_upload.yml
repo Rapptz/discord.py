@@ -3,6 +3,13 @@ name: crowdin upload
 on:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.run_id }}
+  cancel-in-progress: true
+
 jobs:
   upload:
     runs-on: ubuntu-latest
@@ -17,6 +24,7 @@ jobs:
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 #v7
         with:
           python-version: 3.x
+          cache: pip
 
       - name: Install system dependencies
         run: |
