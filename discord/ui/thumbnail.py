@@ -27,7 +27,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any, Dict, Literal, Optional, TypeVar, Union
 
 from .item import Item
-from ..enums import ComponentType
+from ..enums import ComponentType, ThumbnailSize
 from ..components import UnfurledMediaItem
 from ..file import File
 from ..utils import MISSING
@@ -60,17 +60,23 @@ class Thumbnail(Item[V]):
         Whether to flag this thumbnail as a spoiler. Defaults to ``False``.
     id: Optional[:class:`int`]
         The ID of this component. This must be unique across the view.
+    size: :class:`discord.ThumbnailSize`
+        The size of the thumbnail. Defaults to :attr:`discord.ThumbnailSize.large_responsive`.
+
+        .. versionadded:: 2.8
     """
 
     __slots__ = (
         '_media',
         'description',
         'spoiler',
+        'size',
     )
     __item_repr_attributes__ = (
         'media',
         'description',
         'spoiler',
+        'size',
         'row',
         'id',
     )
@@ -82,6 +88,7 @@ class Thumbnail(Item[V]):
         description: Optional[str] = MISSING,
         spoiler: bool = MISSING,
         id: Optional[int] = None,
+        size: ThumbnailSize = ThumbnailSize.large_responsive,
     ) -> None:
         super().__init__()
 
@@ -94,6 +101,7 @@ class Thumbnail(Item[V]):
         self.description: Optional[str] = None if description is MISSING else description
         self.spoiler: bool = bool(spoiler)
 
+        self.size: ThumbnailSize = size
         self.id = id
 
     @property
@@ -129,6 +137,7 @@ class Thumbnail(Item[V]):
             'spoiler': self.spoiler,
             'media': self.media.to_dict(),
             'description': self.description,
+            'size': self.size.value,
         }
         if self.id is not None:
             base['id'] = self.id
@@ -141,4 +150,5 @@ class Thumbnail(Item[V]):
             description=component.description,
             spoiler=component.spoiler,
             id=component.id,
+            size=component.size,
         )
