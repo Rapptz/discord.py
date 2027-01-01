@@ -146,7 +146,7 @@ class SharedClientTheme:
         if len(self._colours) < 2 and value != 0:
             raise ValueError('gradient_angle may only be set if there are at least 2 colours')
 
-        if not 0 <= value <= 360:
+        if not (0 <= value <= 360):
             raise ValueError('gradient_angle must be between 0 and 360')
 
         self._gradient_angle = value
@@ -158,7 +158,7 @@ class SharedClientTheme:
 
     @intensity.setter
     def intensity(self, value: int) -> None:
-        if not 0 <= value <= 100:
+        if not (0 <= value <= 100):
             raise ValueError('intensity must be between 0 and 100')
 
         self._intensity = value
