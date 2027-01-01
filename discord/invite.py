@@ -102,6 +102,15 @@ class InviteUsersJob:
         The time the job was completed, if applicable.
     """
 
+    __slots__ = (
+        'status',
+        'total_users',
+        'processed_users',
+        'error_message',
+        'created_at',
+        'completed_at',
+    )
+
     def __init__(self, data: InviteTargetUsersJobStatusPayload) -> None:
         self.status: InviteUsersJobStatus = try_enum(InviteUsersJobStatus, data['status'])
         self.total_users: int = data['total_users']
@@ -567,7 +576,8 @@ class Invite(Hashable):
     roles: List[Union[:class:`PartialInviteRole`, :class:`Object`, :class:`Role`]]
         A list of roles that are granted to users joining via this invite.
 
-        Objects in this list may be...
+        Objects in this list may be:
+
         - :class:`PartialInviteRole` if the invite is fetched through :meth:`Client.fetch_invite`.
         - :class:`Object` if the invite is received through a gateway event or the role is not in cache.
         - :class:`Role` if the role is in cache.
@@ -855,6 +865,12 @@ class Invite(Hashable):
 
         Fetches the users that are allowed to join via this invite.
 
+        .. note::
+
+            Discord processes target users uploaded as a file, including all edits made using
+            :meth:`edit_target_users`, in the background. Until that is done, this raises
+            :exc:`HTTPException`. Use :meth:`target_users_job_status` to check the progress.
+
         Requires the bot to have created the invite or one of
         the following permissions: :attr:`~Permissions.manage_guild`,
         :attr:`~Permissions.view_audit_log`.
@@ -864,7 +880,7 @@ class Invite(Hashable):
         Returns
         --------
         List[:class:`discord.Object`]
-            A list of objects.
+            A list of objects representing the users that are allowed to join via this invite.
 
         Raises
         -------
@@ -873,7 +889,7 @@ class Invite(Hashable):
         NotFound
             The invite is invalid or expired or the invite does not have target users.
         HTTPException
-            Fetching the target users failed.
+            Fetching the target users failed or they are still being processed.
         """
         # circular import
         from .user import User
@@ -964,7 +980,7 @@ class Invite(Hashable):
         """
         await self._state.http.remove_invite_target_user(self.code, user.id)
 
-    async def edit_target_users(self, *, user_ids: Optional[list[Snowflake]] = None, file: Optional[File] = None) -> None:
+    async def edit_target_users(self, users: Union[Sequence[Snowflake], File], /) -> None:
         """|coro|
 
         Edits the list of users that are allowed to join via this invite.
@@ -976,14 +992,11 @@ class Invite(Hashable):
 
         Parameters
         -----------
-        user_ids: List[:class:`~discord.abc.Snowflake`]
-            The new list of target users.
+        users: Union[Sequence[:class:`~discord.abc.Snowflake`], :class:`~discord.File`]
+            The new target users for the invite.
 
-            This parameter is mutually exclusive with ``file``.
-        file: :class:`~discord.file.File`
-            A file containing the new list of target users.
-
-            This parameter is mutually exclusive with ``user_ids``.
+            This may be a sequence of :class:`~discord.abc.Snowflake` objects or a CSV :class:`~discord.File`
+            with a single column of user IDs.
 
         Raises
         -------
@@ -993,21 +1006,16 @@ class Invite(Hashable):
             The invite is invalid or expired or the invite does not have target users.
         HTTPException
             Editing the target users failed.
-        :exc:`ValueError`
-            Both ``user_ids`` and ``file`` were specified.
         """
-        if user_ids is not None and file is not None:
-            raise ValueError('Cannot specify both user_ids and file')
-
-        if user_ids is not None:
-            await self._state.http.edit_invite_target_users(self.code, user_ids=[user.id for user in user_ids])
-        elif file is not None:
+        if isinstance(users, File):
             try:
-                await self._state.http.edit_invite_target_users(self.code, file=file)
+                await self._state.http.edit_invite_target_users(self.code, users)
             finally:
-                file.close()
+                users.close()
+        else:
+            await self._state.http.edit_invite_target_users(self.code, [user.id for user in users])
 
-    async def bulk_add_target_users(self, users: list[Snowflake], /) -> None:
+    async def bulk_add_target_users(self, users: Sequence[Snowflake], /) -> None:
         """|coro|
 
         Adds multiple users to the list of users that are allowed to join via this invite.
@@ -1019,8 +1027,8 @@ class Invite(Hashable):
 
         Parameters
         -----------
-        users: List[:class:`~discord.abc.Snowflake`]
-            The users to add to the list of target users.
+        users: Sequence[:class:`~discord.abc.Snowflake`]
+            The users to add to the list of target users. Has a maximum of 1000 users.
 
         Raises
         -------
@@ -1033,7 +1041,7 @@ class Invite(Hashable):
         """
         await self._state.http.bulk_add_invite_target_users(self.code, [user.id for user in users])
 
-    async def bulk_remove_target_users(self, users: list[Snowflake], /) -> None:
+    async def bulk_remove_target_users(self, users: Sequence[Snowflake], /) -> None:
         """|coro|
 
         Removes multiple users from the list of users that are allowed to join via this invite.
@@ -1045,8 +1053,8 @@ class Invite(Hashable):
 
         Parameters
         -----------
-        users: List[:class:`~discord.abc.Snowflake`]
-            The users to remove from the list of target users.
+        users: Sequence[:class:`~discord.abc.Snowflake`]
+            The users to remove from the list of target users. Has a maximum of 1000 users.
 
         Raises
         -------

@@ -1284,8 +1284,7 @@ class GuildChannel:
         target_application_id: Optional[int] = None,
         guest: bool = False,
         roles: Optional[Sequence[Snowflake]] = None,
-        target_users: Optional[Sequence[Snowflake]] = None,
-        target_users_file: Optional[File] = None,
+        target_users: Optional[Union[Sequence[Snowflake], File]] = None,
     ) -> Invite:
         """|coro|
 
@@ -1334,22 +1333,16 @@ class GuildChannel:
             Requires the :attr:`~discord.Permissions.manage_roles` permission and cannot
             assign roles with higher permissions than the bot.
 
-            .. versionadded:: 2.7
-        target_users: Optional[Sequence[:class:`~discord.abc.Snowflake`]]
-            A list of users that are allowed to join via this invite.
+            .. versionadded:: 2.8
+        target_users: Optional[Union[Sequence[:class:`~discord.abc.Snowflake`], :class:`~discord.File`]]
+            The users that are allowed to join via this invite.
+
+            This may be a sequence of :class:`~discord.abc.Snowflake` objects or a CSV :class:`~discord.File`
+            with a single column of user IDs.
+
+            A sequence cannot be empty and has a maximum of 1000 users.
 
             .. versionadded:: 2.8
-
-            This is mutually exclusive with ``target_users_file``.
-        target_users_file: Optional[:class:`~discord.File`]
-            A CSV file containing a list of user ids that are allowed to join via this invite.
-
-            This must be a CSV file with a single column containing user ids. The first row is assumed to
-            be a header and will be ignored.
-
-            .. versionadded:: 2.8
-
-            This is mutually exclusive with ``target_users``.
 
         Raises
         -------
@@ -1358,8 +1351,8 @@ class GuildChannel:
         ~discord.NotFound
             The channel that was passed is a category or an invalid channel.
         :exc:`ValueError`
-            The ``target_type`` parameter was :attr:`.InviteTarget.unknown` or the
-            ``target_users`` and ``target_users_file`` parameters were both provided.
+            The ``target_type`` parameter was :attr:`.InviteTarget.unknown` or
+            ``target_users`` was empty.
 
         Returns
         --------
@@ -1369,8 +1362,13 @@ class GuildChannel:
         if target_type is InviteTarget.unknown:
             raise ValueError('Cannot create invite with an unknown target type')
 
-        if target_users is not None and target_users_file is not None:
-            raise ValueError('Cannot provide both target_users and target_users_file parameters')
+        users: Optional[Union[List[int], File]] = None
+        if isinstance(target_users, File):
+            users = target_users
+        elif target_users is not None:
+            users = [user.id for user in target_users]
+            if not users:
+                raise ValueError('target_users must contain at least 1 user')
 
         flags: Optional[InviteFlags] = None
         if guest:
@@ -1390,12 +1388,11 @@ class GuildChannel:
                 target_application_id=target_application_id,
                 flags=flags.value if flags else None,
                 role_ids=[role.id for role in roles or []],
-                target_user_ids=[user.id for user in target_users or []],
-                target_users_file=target_users_file,
+                target_users=users,
             )
         finally:
-            if target_users_file is not None:
-                target_users_file.close()
+            if isinstance(users, File):
+                users.close()
 
         return Invite.from_incomplete(data=data, state=self._state)
 

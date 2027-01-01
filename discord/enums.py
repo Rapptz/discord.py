@@ -1009,7 +1009,7 @@ class NameplatePalette(Enum):
 
 class InviteUsersJobStatus(Enum):
     unspecified = 0
-    pending = 1
+    processing = 1
     completed = 2
     failed = 3
 

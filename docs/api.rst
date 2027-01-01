@@ -4158,7 +4158,7 @@ of :class:`enum.Enum`.
 
     Represents the status of an invite target users job.
 
-    .. versionadded:: 2.7
+    .. versionadded:: 2.8
 
     .. attribute:: unspecified
 
@@ -4174,7 +4174,7 @@ of :class:`enum.Enum`.
 
     .. attribute:: failed
 
-        The job has failed, see `error_message` field for more details.
+        The job has failed, see :attr:`InviteUsersJob.error_message` for more details.
 
 .. _discord-api-audit-logs:
 
