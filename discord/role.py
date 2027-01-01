@@ -466,7 +466,7 @@ class Role(Hashable):
         tertiary_color: Optional[Union[Colour, int]] = MISSING,
         secondary_colour: Optional[Union[Colour, int]] = MISSING,
         tertiary_colour: Optional[Union[Colour, int]] = MISSING,
-    ) -> Optional[Role]:
+    ) -> Role:
         """|coro|
 
         Edits the role.
