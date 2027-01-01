@@ -239,6 +239,9 @@ class Transformer(Generic[ClientT]):
     def __or__(self, rhs: Any) -> Any:
         return Union[self, rhs]
 
+    def __ror__(self, lhs: Any) -> Any:
+        return Union[lhs, self]
+
     @property
     def type(self) -> AppCommandOptionType:
         """:class:`~discord.AppCommandOptionType`: The option type associated with this transformer.
