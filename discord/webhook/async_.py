@@ -1245,6 +1245,8 @@ class Webhook(BaseWebhook):
         -------
         TypeError
             Neither ``session`` nor ``client`` were given.
+        ValueError
+            ``client`` was given without ``session`` before the client was logged in.
 
         Returns
         --------
@@ -1263,6 +1265,8 @@ class Webhook(BaseWebhook):
             state = client._connection
             if session is MISSING:
                 session = client.http._HTTPClient__session  # type: ignore
+                if session is MISSING:
+                    raise ValueError('Client must be logged in to use partial with a client.')
 
         if session is MISSING:
             raise TypeError('session or client must be given')
