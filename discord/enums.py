@@ -89,6 +89,7 @@ __all__ = (
     'MediaItemLoadingState',
     'CollectibleType',
     'NameplatePalette',
+    'InviteUsersJobStatus',
 )
 
 
@@ -1026,6 +1027,13 @@ class NameplatePalette(Enum):
     clover = 'clover'
     lemon = 'lemon'
     white = 'white'
+
+
+class InviteUsersJobStatus(Enum):
+    unspecified = 0
+    processing = 1
+    completed = 2
+    failed = 3
 
 
 def create_unknown_value(cls: Type[E], val: Any) -> E:

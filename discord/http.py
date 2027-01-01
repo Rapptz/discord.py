@@ -1898,6 +1898,33 @@ class HTTPClient:
 
     # Invite management
 
+    def _generate_invite_form(
+        self,
+        *,
+        payload: Dict[str, Any],
+        users: Union[List[Snowflake], File],
+    ) -> Tuple[List[Dict[str, Any]], Optional[File]]:
+        data = [
+            {'name': 'payload_json', 'value': utils._to_json(payload)},
+        ]
+        file: Optional[File] = None
+
+        base: Dict[str, Any] = {
+            'name': 'target_users_file',
+            'value': '',
+            'filename': 'users.csv',
+            'content_type': 'text/csv',
+        }
+        if isinstance(users, File):
+            base['value'] = users.fp
+            base['filename'] = users.filename
+            file = users
+        else:
+            base['value'] = 'user_id\n' + '\n'.join(map(str, users))
+
+        data.append(base)
+        return data, file
+
     def create_invite(
         self,
         channel_id: Snowflake,
@@ -1911,6 +1938,8 @@ class HTTPClient:
         target_user_id: Optional[Snowflake] = None,
         target_application_id: Optional[Snowflake] = None,
         flags: Optional[int] = None,
+        role_ids: Optional[List[Snowflake]] = None,
+        target_users: Optional[Union[Sequence[Snowflake], File]] = None,
     ) -> Response[invite.Invite]:
         r = Route('POST', '/channels/{channel_id}/invites', channel_id=channel_id)
         payload = {
@@ -1931,6 +1960,16 @@ class HTTPClient:
 
         if flags:
             payload['flags'] = flags
+
+        if role_ids:
+            payload['role_ids'] = list(map(str, role_ids))
+
+        if isinstance(target_users, File):
+            form, file = self._generate_invite_form(payload=payload, users=target_users)
+            return self.request(r, reason=reason, form=form, files=[file] if file else None)
+
+        if target_users:
+            payload['target_user_ids'] = target_users
 
         return self.request(r, reason=reason, json=payload)
 
@@ -1958,6 +1997,88 @@ class HTTPClient:
 
     def delete_invite(self, invite_id: str, *, reason: Optional[str] = None) -> Response[invite.Invite]:
         return self.request(Route('DELETE', '/invites/{invite_id}', invite_id=invite_id), reason=reason)
+
+    def get_invite_target_users(
+        self,
+        invite_id: str,
+    ) -> Response[str]:
+        return self.request(Route('GET', '/invites/{invite_id}/target-users', invite_id=invite_id))
+
+    def get_invite_target_users_job_status(
+        self,
+        invite_id: str,
+    ) -> Response[invite.InviteTargetUsersJobStatus]:
+        return self.request(
+            Route(
+                'GET',
+                '/invites/{invite_id}/target-users/job-status',
+                invite_id=invite_id,
+            )
+        )
+
+    def add_invite_target_user(self, invite_id: str, user_id: Snowflake) -> Response[None]:
+        return self.request(
+            Route(
+                'PUT',
+                '/invites/{invite_id}/target-users/{user_id}',
+                invite_id=invite_id,
+                user_id=user_id,
+            )
+        )
+
+    def remove_invite_target_user(self, invite_id: str, user_id: Snowflake) -> Response[None]:
+        return self.request(
+            Route(
+                'DELETE',
+                '/invites/{invite_id}/target-users/{user_id}',
+                invite_id=invite_id,
+                user_id=user_id,
+            )
+        )
+
+    def edit_invite_target_users(
+        self,
+        invite_id: str,
+        users: Union[List[Snowflake], File],
+    ) -> Response[None]:
+        form, file = self._generate_invite_form(payload={}, users=users)
+        return self.request(
+            Route(
+                'PUT',
+                '/invites/{invite_id}/target-users',
+                invite_id=invite_id,
+            ),
+            form=form,
+            files=[file] if file else None,
+        )
+
+    def bulk_add_invite_target_users(
+        self,
+        invite_id: str,
+        user_ids: List[Snowflake],
+    ) -> Response[None]:
+        return self.request(
+            Route(
+                'POST',
+                '/invites/{invite_id}/target-users/bulk-add',
+                invite_id=invite_id,
+            ),
+            json={'user_ids': user_ids},
+        )
+
+    def bulk_remove_invite_target_users(
+        self,
+        invite_id: str,
+        user_ids: List[Snowflake],
+    ) -> Response[None]:
+        return self.request(
+            Route(
+                'POST',
+                '/invites/{invite_id}/target-users/bulk-delete',
+                invite_id=invite_id,
+            ),
+            json={'user_ids': user_ids},
+        )
 
     # Role management
 
