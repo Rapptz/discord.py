@@ -77,6 +77,7 @@ from .primary_guild import *
 from .member_verification import *
 from .onboarding import *
 from .collectible import *
+from .shared_client_theme import *
 
 
 class VersionInfo(NamedTuple):
