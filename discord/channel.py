@@ -1668,7 +1668,6 @@ class VoiceChannel(VocalGuildChannel):
         """
         return ChannelFlags._from_value(self._flags)
 
-    @property
     def is_nsfw(self) -> bool:
         """:class:`bool`: Checks if the channel is NSFW.
 
