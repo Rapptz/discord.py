@@ -48,6 +48,7 @@ from typing import (
 from urllib.parse import quote as _uriquote
 from collections import deque
 import datetime
+import errno
 
 import aiohttp
 
@@ -783,7 +784,7 @@ class HTTPClient:
                 # This is handling exceptions from the request
                 except OSError as e:
                     # Connection reset by peer
-                    if tries < 4 and e.errno in (54, 10054):
+                    if tries < 4 and e.errno == errno.ECONNRESET:
                         await asyncio.sleep(1 + tries * 2)
                         continue
                     raise
