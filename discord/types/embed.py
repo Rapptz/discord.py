@@ -48,6 +48,13 @@ class EmbedMedia(TypedDict, total=False):
     placeholder_version: NotRequired[int]
 
 
+class EmbedAudio(TypedDict, total=False):
+    url: str
+    proxy_url: str
+    content_type: str
+    description: str
+
+
 class EmbedProvider(TypedDict, total=False):
     name: str
     url: str
@@ -60,7 +67,7 @@ class EmbedAuthor(TypedDict, total=False):
     proxy_icon_url: str
 
 
-EmbedType = Literal['rich', 'image', 'video', 'gifv', 'article', 'link', 'poll_result']
+EmbedType = Literal['rich', 'image', 'video', 'audio', 'gifv', 'article', 'link', 'poll_result']
 
 
 class Embed(TypedDict, total=False):
@@ -74,6 +81,7 @@ class Embed(TypedDict, total=False):
     image: EmbedMedia
     thumbnail: EmbedMedia
     video: EmbedMedia
+    audio: EmbedAudio
     provider: EmbedProvider
     author: EmbedAuthor
     fields: List[EmbedField]
