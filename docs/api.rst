@@ -4245,6 +4245,99 @@ of :class:`enum.Enum`.
 
         The collectible nameplate palette is white.
 
+.. class:: DisplayNameFont
+
+    Represents the available fonts for a user display name style.
+
+    .. versionadded:: 2.8
+
+    .. attribute:: default
+
+        The default font is used.
+
+    .. attribute:: cherry_bomb
+
+        The 'Cherry Bomb' font is used.
+
+    .. attribute:: chicle
+
+        The 'Chicle' font is used.
+
+    .. attribute:: museo_moderno
+
+        The 'Museo Moderno' font is used.
+
+    .. attribute:: neo_castel
+
+        The 'Neo Castel' font is used.
+
+    .. attribute:: pixelify
+
+        The 'Pixelify' font is used.
+
+    .. attribute:: sinistre
+
+        The 'Sinistre' font is used.
+
+    .. attribute:: zilla_slab
+
+        The 'Zilla Slab' font is used.
+
+    .. attribute:: playpen_sans
+
+        The 'Monkey Bars' font is used.
+
+    .. attribute:: orbitron
+
+        The 'Mainframe' font is used.
+
+    .. attribute:: new_rocker
+
+        The 'Headbang' font is used.
+
+    .. attribute:: kalam
+
+        The 'Journal' font is used.
+
+.. class:: DisplayNameEffect
+
+    Represents the available effects for a user display name style.
+
+    .. versionadded:: 2.8
+
+    .. attribute:: solid
+
+        The first color provided is used.
+
+    .. attribute:: gradient
+
+        There is a two colour gradient using both colors provided.
+
+    .. attribute:: neon
+
+        There is a neon glow around the name.
+
+    .. attribute:: toon
+
+        There is a subtle vertical gradient and stroke around the name.
+
+    .. attribute:: pop
+
+        A coloured dropshadow is shown.
+
+    .. attribute:: glow
+
+        An alternative for the gradient style is used.
+
+    .. attribute:: prism
+
+        There is a five colour gradient using all colors provided that moves horizontally.
+
+    .. attribute:: gummy
+
+        There is pattern with four colors that squashes and stretches.
+    
+
 .. _discord-api-audit-logs:
 
 Audit Log Data
@@ -5977,6 +6070,14 @@ Collectible
 .. attributetable:: Collectible
 
 .. autoclass:: Collectible()
+    :members:
+
+DisplayNameStyle
+~~~~~~~~~~~~~~~~~
+
+.. attributetable:: DisplayNameStyle
+
+.. autoclass:: DisplayNameStyle()
     :members:
 
 CallMessage

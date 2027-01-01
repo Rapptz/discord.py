@@ -89,6 +89,8 @@ __all__ = (
     'MediaItemLoadingState',
     'CollectibleType',
     'NameplatePalette',
+    'DisplayNameFont',
+    'DisplayNameEffect',
 )
 
 
@@ -1026,6 +1028,36 @@ class NameplatePalette(Enum):
     clover = 'clover'
     lemon = 'lemon'
     white = 'white'
+
+
+class DisplayNameFont(Enum):
+    default = 11
+    # bangers = 1
+    # bio_rhyme = 2
+    cherry_bomb = 3
+    chicle = 4
+    # compagnon = 5
+    museo_moderno = 6
+    neo_castel = 7
+    pixelify = 8
+    # ribes = 9
+    sinistre = 10
+    zilla_slab = 12
+    playpen_sans = 13
+    orbitron = 14
+    new_rocker = 15
+    kalam = 16
+
+
+class DisplayNameEffect(Enum):
+    solid = 1
+    gradient = 2
+    neon = 3
+    toon = 4
+    pop = 5
+    glow = 6
+    prism = 7
+    gummy = 8
 
 
 def create_unknown_value(cls: Type[E], val: Any) -> E:
