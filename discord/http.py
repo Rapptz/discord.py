@@ -528,6 +528,7 @@ class HTTPClient:
     ) -> None:
         self.loop: asyncio.AbstractEventLoop = loop
         self.connector: aiohttp.BaseConnector = connector or MISSING
+        self.__default_connector: aiohttp.BaseConnector = MISSING
         self.__session: aiohttp.ClientSession = MISSING  # filled in static_login
         # Route key -> Bucket hash
         self._bucket_hashes: Dict[str, str] = {}
@@ -552,6 +553,9 @@ class HTTPClient:
     def clear(self) -> None:
         if self.__session and self.__session.closed:
             self.__session = MISSING
+            if self.connector is self.__default_connector:
+                self.connector = MISSING
+            self.__default_connector = MISSING
 
     async def ws_connect(self, url: str, *, compress: int = 0) -> aiohttp.ClientWebSocketResponse:
         try:
@@ -829,7 +833,7 @@ class HTTPClient:
     async def static_login(self, token: str) -> user.User:
         # Necessary to get aiohttp to stop complaining about session creation
         if self.connector is MISSING:
-            self.connector = aiohttp.TCPConnector(limit=0)
+            self.connector = self.__default_connector = aiohttp.TCPConnector(limit=0)
 
         self.__session = aiohttp.ClientSession(
             connector=self.connector,
