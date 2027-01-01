@@ -46,6 +46,29 @@ async def test_explicit_initial_runs_tomorrow_single():
 
 
 @pytest.mark.asyncio
+async def test_explicit_retries_after_backoff(monkeypatch):
+    monkeypatch.setattr(tasks.ExponentialBackoff, 'delay', lambda self: 0.0)
+
+    runs = 0
+
+    async def inner():
+        nonlocal runs
+        runs += 1
+        if runs == 1:
+            raise OSError
+
+    soon = utils.utcnow() + datetime.timedelta(seconds=0.2)
+    loop = tasks.loop(time=soon.timetz())(inner)
+
+    loop.start()
+    await asyncio.sleep(0.5)
+    try:
+        assert runs == 2
+    finally:
+        loop.cancel()
+
+
+@pytest.mark.asyncio
 async def test_explicit_initial_runs_tomorrow_multi():
     now = utils.utcnow()
 

@@ -219,7 +219,7 @@ class Loop(Generic[LF]):
                 return
             while True:
                 # sleep before the body of the task for explicit time intervals
-                if self._is_explicit_time():
+                if self._is_explicit_time() and not self._last_iteration_failed:
                     await self._try_sleep_until(self._next_iteration)
                 if not self._last_iteration_failed:
                     self._last_iteration = self._next_iteration
