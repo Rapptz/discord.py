@@ -90,6 +90,7 @@ class Item(Generic[V]):
     - :class:`discord.ui.RadioGroup`
     - :class:`discord.ui.CheckboxGroup`
     - :class:`discord.ui.Checkbox`
+    - :class:`discord.ui.ColorPicker`
 
     .. versionadded:: 2.0
     """
