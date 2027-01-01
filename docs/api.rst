@@ -240,7 +240,7 @@ AutoMod
 
 .. function:: on_automod_rule_create(rule)
 
-    Called when a :class:`AutoModRule` is created.
+    Called when an :class:`AutoModRule` is created.
     You must have :attr:`~Permissions.manage_guild` to receive this.
 
     This requires :attr:`Intents.auto_moderation_configuration` to be enabled.
@@ -252,7 +252,7 @@ AutoMod
 
 .. function:: on_automod_rule_update(rule)
 
-    Called when a :class:`AutoModRule` is updated.
+    Called when an :class:`AutoModRule` is updated.
     You must have :attr:`~Permissions.manage_guild` to receive this.
 
     This requires :attr:`Intents.auto_moderation_configuration` to be enabled.
@@ -264,7 +264,7 @@ AutoMod
 
 .. function:: on_automod_rule_delete(rule)
 
-    Called when a :class:`AutoModRule` is deleted.
+    Called when an :class:`AutoModRule` is deleted.
     You must have :attr:`~Permissions.manage_guild` to receive this.
 
     This requires :attr:`Intents.auto_moderation_configuration` to be enabled.
@@ -276,7 +276,7 @@ AutoMod
 
 .. function:: on_automod_action(execution)
 
-    Called when a :class:`AutoModAction` is created/performed.
+    Called when an :class:`AutoModAction` is created/performed.
     You must have :attr:`~Permissions.manage_guild` to receive this.
 
     This requires :attr:`Intents.auto_moderation_execution` to be enabled.
@@ -727,6 +727,53 @@ Guilds
 
     :param invite: The invite that was deleted.
     :type invite: :class:`Invite`
+
+
+.. function:: on_join_request_create(join_request)
+              on_join_request_update(join_request)
+
+    Called when a :class:`JoinRequest` is created or updated in a guild with
+    member verification enabled.
+
+    You must have :attr:`~Permissions.kick_members` to receive this.
+
+    .. versionadded:: 2.8
+
+    :param join_request: The join request that was created or updated.
+    :type join_request: :class:`JoinRequest`
+
+.. function:: on_join_request_delete(guild, user)
+
+    Called when a :class:`JoinRequest` is deleted in a guild with member
+    verification enabled.
+
+    You must have :attr:`~Permissions.kick_members` to receive this.
+
+    This is only called if the user who created the join request
+    is found in the internal cache. To be notified regardless, use
+    :func:`on_raw_join_request_delete`.
+
+    .. versionadded:: 2.8
+
+    :param guild: The guild the join request was for.
+    :type guild: :class:`Guild`
+    :param user: The user that created the join request.
+    :type user: :class:`User`
+
+.. function:: on_raw_join_request_delete(payload)
+
+    Called when a :class:`JoinRequest` is deleted in a guild with member
+    verification enabled.
+
+    You must have :attr:`~Permissions.kick_members` to receive this.
+
+    Unlike :func:`on_join_request_delete`, this is called regardless of the state
+    of the internal cache.
+
+    .. versionadded:: 2.8
+
+    :param payload: The raw event payload data.
+    :type payload: :class:`RawJoinRequestDeleteEvent`
 
 
 Integrations
@@ -3984,7 +4031,7 @@ of :class:`enum.Enum`.
 
 .. class:: SubscriptionStatus
 
-    Represents the status of an subscription.
+    Represents the status of a subscription.
 
     .. versionadded:: 2.5
 
@@ -4059,6 +4106,50 @@ of :class:`enum.Enum`.
     .. attribute:: dropdown
 
         Prompt options are displayed as a drop-down.
+
+.. class:: MemberVerificationFieldType
+
+    Represents the type of a member verification question.
+
+    .. versionadded:: 2.8
+
+    .. attribute:: terms
+
+        The user must agree to the guild's rules.
+
+    .. attribute:: text_input
+
+        The user must respond with a short answer.
+
+    .. attribute:: paragraph
+
+        The user must respond with a paragraph.
+
+    .. attribute:: multiple_choice
+
+        The user must select one of the provided choices.
+
+.. class:: JoinRequestStatus
+
+    Represents the status of a :class:`JoinRequest`.
+
+    .. versionadded:: 2.8
+
+    .. attribute:: started
+
+        The join request has been started but not submitted.
+
+    .. attribute:: submitted
+
+        The join request has been submitted.
+
+    .. attribute:: rejected
+
+        The join request has been rejected.
+
+    .. attribute:: approved
+
+        The join request has been approved.
 
 .. class:: OnboardingMode
 
@@ -5648,6 +5739,27 @@ OnboardingPromptOption
 .. autoclass:: OnboardingPromptOption()
     :members:
 
+MemberVerification
+~~~~~~~~~~~~~~~~~~~
+
+.. attributetable:: MemberVerification
+
+.. autoclass:: MemberVerification()
+    :members:
+
+.. attributetable:: MemberVerificationFormField
+
+.. autoclass:: MemberVerificationFormField
+    :members:
+
+JoinRequest
+~~~~~~~~~~~~
+
+.. attributetable:: JoinRequest
+
+.. autoclass:: JoinRequest()
+    :members:
+
 BaseSoundboardSound
 ~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -5830,6 +5942,14 @@ RawPresenceUpdateEvent
 .. attributetable:: RawPresenceUpdateEvent
 
 .. autoclass:: RawPresenceUpdateEvent()
+    :members:
+
+RawJoinRequestDeleteEvent
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. attributetable:: RawJoinRequestDeleteEvent
+
+.. autoclass:: RawJoinRequestDeleteEvent()
     :members:
 
 PartialWebhookGuild
