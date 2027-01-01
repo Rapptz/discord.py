@@ -390,7 +390,19 @@ class DiscordWebSocket:
                 v=INTERNAL_API_VERSION, encoding=encoding, compress=utils._ActiveDecompressionContext.COMPRESSION_TYPE
             )
 
-        socket = await client.http.ws_connect(str(url))
+        try:
+            socket = await client.http.ws_connect(str(url))
+        except aiohttp.WSServerHandshakeError as e:
+            # If the server errors out while connecting while under a non-default URL
+            # due to resume_gateway_url, then fallback to the older default
+            # See #10511
+            if e.status >= 500 and gateway != cls.DEFAULT_GATEWAY:
+                socket = await client.http.ws_connect(str(cls.DEFAULT_GATEWAY))
+                gateway = cls.DEFAULT_GATEWAY
+                resume = False
+            else:
+                raise e
+
         ws = cls(socket, loop=client.loop)
 
         # dynamically add attributes needed
@@ -655,13 +667,17 @@ class DiscordWebSocket:
                 self._keep_alive.stop()
                 self._keep_alive = None
 
+            # The close code has to be read before closing the socket ourselves
+            # aiohttp replaces it with 1006 if the transport is already closing
+            code = self._close_code or self.socket.close_code
+            can_handle_close = self._can_handle_close()
+
             await self.socket.close(code=4000)
             if isinstance(e, asyncio.TimeoutError):
                 _log.debug('Timed out receiving packet. Attempting a reconnect.')
                 raise ReconnectWebSocket(self.shard_id) from None
 
-            code = self._close_code or self.socket.close_code
-            if self._can_handle_close():
+            if can_handle_close:
                 _log.debug('Websocket closed with %s, attempting a reconnect.', code)
                 raise ReconnectWebSocket(self.shard_id) from None
             else:
