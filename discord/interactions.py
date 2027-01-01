@@ -1056,11 +1056,28 @@ class InteractionResponse(Generic[ClientT]):
         if self._response_type:
             raise InteractionResponded(self._parent)
 
-        if ephemeral or suppress_embeds or silent:
+        voice = False
+        if files is not MISSING:
+            voice_files = [f for f in files if f.voice]
+        elif file is not MISSING and file.voice:
+            voice_files = [file]
+        else:
+            voice_files = []
+        if voice_files:
+            if len(voice_files) > 1:
+                raise TypeError('Can only send a single voice message file')
+            if content is not None:
+                raise TypeError('Cannot send content with a voice message')
+            if embed is not MISSING or embeds is not MISSING:
+                raise TypeError('Cannot send embeds with a voice message')
+            voice = True
+
+        if ephemeral or suppress_embeds or silent or voice:
             flags = MessageFlags._from_value(0)
             flags.ephemeral = ephemeral
             flags.suppress_embeds = suppress_embeds
             flags.suppress_notifications = silent
+            flags.voice = voice
         else:
             flags = MISSING
 

@@ -1675,7 +1675,15 @@ class Messageable:
             raise TypeError(f'view parameter must be View not {view.__class__.__name__}')
 
         voice = False
-        if file is not None and file.voice:
+        if files is not None:
+            voice_files = [f for f in files if f.voice]
+        elif file is not None and file.voice:
+            voice_files = [file]
+        else:
+            voice_files = []
+        if voice_files:
+            if len(voice_files) > 1:
+                raise TypeError('Can only send a single voice message file')
             if content is not None:
                 raise TypeError('Cannot send content with a voice message')
             if embed is not None or embeds is not None:
