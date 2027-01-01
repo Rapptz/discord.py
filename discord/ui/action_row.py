@@ -170,7 +170,7 @@ class ActionRow(Item[V]):
     def _update_view(self, view) -> None:
         self._view = view
         for child in self._children:
-            child._view = view
+            child._update_view(view)
 
     def copy(self) -> ActionRow[V]:
         new = copy.copy(self)
@@ -214,7 +214,7 @@ class ActionRow(Item[V]):
     @property
     def _total_count(self) -> int:
         # 1 for self and all children
-        return 1 + len(self._children)
+        return 1 + sum(child._total_count for child in self._children)
 
     @property
     def type(self) -> Literal[ComponentType.action_row]:
@@ -235,7 +235,10 @@ class ActionRow(Item[V]):
             An item in the action row.
         """
 
-        yield from self.children
+        for child in self.children:
+            yield child
+            if child._has_children():
+                yield from child.walk_children()
 
     def content_length(self) -> int:
         """:class:`int`: Returns the total length of all text content in this action row."""
@@ -273,7 +276,7 @@ class ActionRow(Item[V]):
             raise ValueError('maximum number of children exceeded')
 
         if self._view:
-            self._view._add_count(1)
+            self._view._add_count(item._total_count)
 
         item._update_view(self.view)
         item._parent = self
@@ -300,7 +303,7 @@ class ActionRow(Item[V]):
             pass
         else:
             if self._view:
-                self._view._add_count(-1)
+                self._view._add_count(-item._total_count)
             self._weight -= item.width
             item._detach_view()
 
@@ -333,7 +336,7 @@ class ActionRow(Item[V]):
         chaining.
         """
         if self._view:
-            self._view._add_count(-len(self._children))
+            self._view._add_count(1 - self._total_count)
         for item in self._children:
             item._detach_view()
         self._children.clear()

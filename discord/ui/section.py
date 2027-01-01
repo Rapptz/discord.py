@@ -55,7 +55,7 @@ class Section(Item[V]):
     \*children: Union[:class:`str`, :class:`TextDisplay`]
         The text displays of this section. Up to 3.
     accessory: :class:`Item`
-        The section accessory. This is usually either a :class:`Button` or :class:`Thumbnail`.
+        The section accessory.
     id: Optional[:class:`int`]
         The ID of this component. This must be unique across the view.
     """
@@ -104,8 +104,7 @@ class Section(Item[V]):
 
     @property
     def _total_count(self) -> int:
-        # Count the accessory, ourselves, and all children
-        return 2 + len(self._children)
+        return 1 + sum(child._total_count for child in self._children) + self.accessory._total_count
 
     @property
     def accessory(self) -> Item[V]:
@@ -116,6 +115,12 @@ class Section(Item[V]):
     def accessory(self, value: Item[V]) -> None:
         if not isinstance(value, Item):
             raise TypeError(f'Expected an Item, got {value.__class__.__name__!r} instead')
+
+        old = getattr(self, '_accessory', None)
+        if old is not None:
+            if self._view is not None:
+                self._view._add_count(value._total_count - old._total_count)
+            old._detach_view()
 
         value._update_view(self.view)
         value._parent = self
@@ -140,12 +145,14 @@ class Section(Item[V]):
 
         yield from self.children
         yield self.accessory
+        yield from self.accessory.walk_children()
 
     def _update_view(self, view) -> None:
         self._view = view
-        self.accessory._view = view
+        self.accessory._parent = self
+        self.accessory._update_view(view)
         for child in self._children:
-            child._view = view
+            child._update_view(view)
 
     def _has_children(self):
         return True

@@ -231,7 +231,7 @@ class Container(Item[V]):
     @property
     def _total_count(self) -> int:
         # 1 for self and all children
-        return 1 + len(tuple(self.walk_children()))
+        return 1 + sum(child._total_count for child in self._children)
 
     def _is_v2(self) -> bool:
         return True
@@ -283,7 +283,7 @@ class Container(Item[V]):
             yield child
 
             if child._has_children():
-                yield from child.walk_children()  # type: ignore
+                yield from child.walk_children()
 
     def content_length(self) -> int:
         """:class:`int`: Returns the total length of all text content in this container."""
@@ -370,7 +370,7 @@ class Container(Item[V]):
         """
 
         if self._view:
-            self._view._add_count(-len(tuple(self.walk_children())))
+            self._view._add_count(1 - self._total_count)
         for item in self._children:
             item._detach_view()
         self._children.clear()

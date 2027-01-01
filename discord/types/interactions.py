@@ -208,7 +208,14 @@ class SelectMessageComponentInteractionData(_BaseMessageComponentInteractionData
     resolved: NotRequired[ResolvedData]
 
 
-MessageComponentInteractionData = Union[ButtonMessageComponentInteractionData, SelectMessageComponentInteractionData]
+class OverflowMenuActionItemInteractionData(_BaseMessageComponentInteractionData):
+    id: int
+    component_type: Literal[26]
+
+
+MessageComponentInteractionData = Union[
+    ButtonMessageComponentInteractionData, SelectMessageComponentInteractionData, OverflowMenuActionItemInteractionData
+]
 
 
 class ModalSubmitTextInputInteractionData(ComponentBase):
