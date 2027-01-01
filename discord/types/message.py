@@ -230,6 +230,7 @@ class Message(PartialMessage):
     thread: NotRequired[Thread]
     call: NotRequired[CallMessage]
     purchase_notification: NotRequired[PurchaseNotificationResponse]
+    actor: NotRequired[User]
 
 
 AllowedMentionType = Literal['roles', 'users', 'everyone']

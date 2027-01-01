@@ -2152,6 +2152,11 @@ class Message(PartialMessage, Hashable):
         The message snapshots attached to this message.
 
         .. versionadded:: 2.5
+    actor: Optional[Union[:class:`User`, :class:`Member`]]
+        The user or member that triggered this message, if they're not the :attr:`author`. For example,
+        the one that added the bot in a bot's :attr:`MessageType.new_member` message.
+
+        .. versionadded:: 2.8
     """
 
     __slots__ = (
@@ -2191,6 +2196,7 @@ class Message(PartialMessage, Hashable):
         'call',
         'purchase_notification',
         'message_snapshots',
+        'actor',
         '_pinned_at',
     )
 
@@ -2232,6 +2238,7 @@ class Message(PartialMessage, Hashable):
         self.stickers: List[StickerItem] = [StickerItem(data=d, state=state) for d in data.get('sticker_items', [])]
         self.message_snapshots: List[MessageSnapshot] = MessageSnapshot._from_value(state, data.get('message_snapshots'))
         self.call: Optional[CallMessage] = None
+        self.actor: Optional[Union[User, Member]] = None
         # Set by Messageable.pins
         self._pinned_at: Optional[datetime.datetime] = None
 
@@ -2337,7 +2344,7 @@ class Message(PartialMessage, Hashable):
         else:
             self.purchase_notification = PurchaseNotification(purchase_notification)
 
-        for handler in ('author', 'member', 'mentions', 'mention_roles', 'components', 'call'):
+        for handler in ('author', 'member', 'mentions', 'mention_roles', 'components', 'call', 'actor'):
             try:
                 getattr(self, f'_handle_{handler}')(data[handler])  # type: ignore
             except KeyError:
@@ -2526,6 +2533,13 @@ class Message(PartialMessage, Hashable):
     def _handle_call(self, data: CallMessagePayload):
         if data is not None:
             self.call = CallMessage(state=self._state, message=self, data=data)
+
+    def _handle_actor(self, actor: UserPayload) -> None:
+        self.actor = self._state.store_user(actor)
+        if isinstance(self.guild, Guild):
+            found = self.guild.get_member(self.actor.id)
+            if found is not None:
+                self.actor = found
 
     def _rebind_cached_references(
         self,
