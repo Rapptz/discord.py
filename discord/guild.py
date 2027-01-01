@@ -467,6 +467,8 @@ class Guild(Hashable):
         self._stage_instances: Dict[int, StageInstance] = {}
         self._scheduled_events: Dict[int, ScheduledEvent] = {}
         self._soundboard_sounds: Dict[int, SoundboardSound] = {}
+        self.emojis: Tuple[Emoji, ...] = ()
+        self.stickers: Tuple[GuildSticker, ...] = ()
         self._state: ConnectionState = state
         self._member_count: Optional[int] = None
         self._from_data(data)
@@ -597,16 +599,16 @@ class Guild(Hashable):
             role = Role(guild=self, data=r, state=state)
             self._roles[role.id] = role
 
-        self.emojis: Tuple[Emoji, ...] = (
-            tuple(map(lambda d: state.store_emoji(self, d), guild.get('emojis', [])))
-            if state.cache_guild_expressions
-            else ()
-        )
-        self.stickers: Tuple[GuildSticker, ...] = (
-            tuple(map(lambda d: state.store_sticker(self, d), guild.get('stickers', [])))
-            if state.cache_guild_expressions
-            else ()
-        )
+        if state.cache_guild_expressions:
+            if 'emojis' in guild:
+                for emoji in self.emojis:
+                    state._emojis.pop(emoji.id, None)
+                self.emojis = tuple(map(lambda d: state.store_emoji(self, d), guild['emojis']))
+
+            if 'stickers' in guild:
+                for sticker in self.stickers:
+                    state._stickers.pop(sticker.id, None)
+                self.stickers = tuple(map(lambda d: state.store_sticker(self, d), guild['stickers']))
         self.features: List[GuildFeature] = guild.get('features', [])
         self._splash: Optional[str] = guild.get('splash')
         self._system_channel_id: Optional[int] = utils._get_as_snowflake(guild, 'system_channel_id')
@@ -637,14 +639,17 @@ class Guild(Hashable):
         self._incidents_data: Optional[IncidentData] = guild.get('incidents_data')
 
         if 'channels' in guild:
+            self._channels.clear()
             channels = guild['channels']
             for c in channels:
                 factory, ch_type = _guild_channel_factory(c['type'])
                 if factory:
                     self._add_channel(factory(guild=self, data=c, state=self._state))  # type: ignore
 
-        for obj in guild.get('voice_states', []):
-            self._update_voice_state(obj, int(obj['channel_id']))
+        if 'voice_states' in guild:
+            self._voice_states.clear()
+            for obj in guild['voice_states']:
+                self._update_voice_state(obj, int(obj['channel_id']))
 
         cache_joined = self._state.member_cache_flags.joined
         cache_voice = self._state.member_cache_flags.voice
@@ -663,21 +668,25 @@ class Guild(Hashable):
                 member._presence_update(raw_presence, empty_tuple)  # type: ignore
 
         if 'threads' in guild:
+            self._clear_threads()
             threads = guild['threads']
             for thread in threads:
                 self._add_thread(Thread(guild=self, state=self._state, data=thread))
 
         if 'stage_instances' in guild:
+            self._stage_instances.clear()
             for s in guild['stage_instances']:
                 stage_instance = StageInstance(guild=self, data=s, state=self._state)
                 self._stage_instances[stage_instance.id] = stage_instance
 
         if 'guild_scheduled_events' in guild:
+            self._scheduled_events.clear()
             for s in guild['guild_scheduled_events']:
                 scheduled_event = ScheduledEvent(data=s, state=self._state)
                 self._scheduled_events[scheduled_event.id] = scheduled_event
 
         if 'soundboard_sounds' in guild and state.cache_guild_expressions:
+            self._soundboard_sounds.clear()
             for s in guild['soundboard_sounds']:
                 soundboard_sound = SoundboardSound(guild=self, data=s, state=self._state)
                 self._add_soundboard_sound(soundboard_sound)
