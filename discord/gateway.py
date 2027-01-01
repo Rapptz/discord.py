@@ -667,13 +667,17 @@ class DiscordWebSocket:
                 self._keep_alive.stop()
                 self._keep_alive = None
 
+            # The close code has to be read before closing the socket ourselves
+            # aiohttp replaces it with 1006 if the transport is already closing
+            code = self._close_code or self.socket.close_code
+            can_handle_close = self._can_handle_close()
+
             await self.socket.close(code=4000)
             if isinstance(e, asyncio.TimeoutError):
                 _log.debug('Timed out receiving packet. Attempting a reconnect.')
                 raise ReconnectWebSocket(self.shard_id) from None
 
-            code = self._close_code or self.socket.close_code
-            if self._can_handle_close():
+            if can_handle_close:
                 _log.debug('Websocket closed with %s, attempting a reconnect.', code)
                 raise ReconnectWebSocket(self.shard_id) from None
             else:
