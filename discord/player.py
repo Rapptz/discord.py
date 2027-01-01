@@ -240,14 +240,14 @@ class FFmpegAudio(AudioSource):
             self._current_error = FFmpegProcessError(f'FFmpeg exited with code {ret}. Stderr: {stderr_info}')
 
     def _kill_process(self) -> None:
-        # check if FFmpeg process failed
-        self._check_process_returncode()
-
         # this function gets called in __del__ so instance attributes might not even exist
         proc = getattr(self, '_process', MISSING)
         # Only proceed if proc is a subprocess.Popen instance
         if proc is MISSING:
             return
+
+        # check if FFmpeg process failed
+        self._check_process_returncode()
 
         pid = getattr(proc, 'pid', 'unknown')
         _log.debug('Preparing to terminate ffmpeg process %s.', pid)
@@ -750,7 +750,10 @@ class PCMVolumeTransformer(AudioSource, Generic[AT]):
         self._volume = max(value, 0.0)
 
     def cleanup(self) -> None:
-        self.original.cleanup()
+        # this function gets called in __del__ so the attribute might not even exist
+        original = getattr(self, 'original', None)
+        if original is not None:
+            original.cleanup()
 
     def read(self) -> bytes:
         ret = self.original.read()
