@@ -57,7 +57,6 @@ from typing import (
     TYPE_CHECKING,
 )
 import unicodedata
-import collections.abc
 from itertools import islice
 from base64 import b64encode, b64decode
 from bisect import bisect_left
@@ -98,6 +97,12 @@ except ImportError:
     except ImportError:
         import zlib
 
+try:
+    from itertools import batched
+except ImportError:
+    HAS_BATCHED = False
+else:
+    HAS_BATCHED = True
 
 __all__ = (
     'oauth_url',
@@ -1040,13 +1045,13 @@ def escape_mentions(text: str) -> str:
     return re.sub(r'@(everyone|here|[!&]?[0-9]{17,20})', '@\u200b\\1', text)
 
 
-def _chunk(iterator: Iterable[T], max_size: int) -> Iterator[List[T]]:
-    # Specialise iterators that can be sliced as it is much faster
-    if isinstance(iterator, collections.abc.Sequence):
-        for i in range(0, len(iterator), max_size):
-            yield list(iterator[i : i + max_size])
-    else:
-        # Fallback to slower path
+if HAS_BATCHED:
+
+    def _chunk(iterator: Iterable[T], max_size: int) -> Iterator[Iterable[T]]:  # type: ignore
+        yield from batched(iterator, max_size)
+else:
+
+    def _chunk(iterator: Iterable[T], max_size: int) -> Iterator[Iterable[T]]:
         iterator = iter(iterator)
         while True:
             batch = list(islice(iterator, max_size))
@@ -1074,10 +1079,10 @@ def as_chunks(iterator: AsyncIterable[T], max_size: int) -> AsyncIterator[List[T
 
 
 @overload
-def as_chunks(iterator: Iterable[T], max_size: int) -> Iterator[List[T]]: ...
+def as_chunks(iterator: Iterable[T], max_size: int) -> Iterator[Iterable[T]]: ...
 
 
-def as_chunks(iterator: _Iter[T], max_size: int) -> _Iter[List[T]]:
+def as_chunks(iterator: _Iter[T], max_size: int) -> _Iter[Iterable[T]]:
     """A helper function that collects an iterator into chunks of a given size.
 
     .. versionadded:: 2.0
