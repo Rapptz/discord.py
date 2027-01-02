@@ -1046,7 +1046,8 @@ def escape_mentions(text: str) -> str:
 
 
 if HAS_BATCHED:
-    def _chunk(iterator: Iterable[T], max_size: int) -> Iterator[Iterable[T]]: # type: ignore
+
+    def _chunk(iterator: Iterable[T], max_size: int) -> Iterator[Iterable[T]]:  # type: ignore
         iterator = iter(iterator)
         while True:
             batch = list(islice(iterator, max_size))
@@ -1054,6 +1055,7 @@ if HAS_BATCHED:
                 break
             yield batch
 else:
+
     def _chunk(iterator: Iterable[T], max_size: int) -> Iterator[Iterable[T]]:
         return batched(iterator, max_size)
 
