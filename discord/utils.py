@@ -97,6 +97,12 @@ except ImportError:
     except ImportError:
         import zlib
 
+try:
+    from itertools import batched
+except ImportError:
+    HAS_BATCHED = False
+else:
+    HAS_BATCHED = True
 
 __all__ = (
     'oauth_url',
@@ -1039,13 +1045,17 @@ def escape_mentions(text: str) -> str:
     return re.sub(r'@(everyone|here|[!&]?[0-9]{17,20})', '@\u200b\\1', text)
 
 
-def _chunk(iterator: Iterable[T], max_size: int) -> Iterator[List[T]]:
-    iterator = iter(iterator)
-    while True:
-        batch = list(islice(iterator, max_size))
-        if not batch:
-            break
-        yield batch
+if HAS_BATCHED:
+    def _chunk(iterator: Iterable[T], max_size: int) -> Iterator[Iterable[T]]: # type: ignore
+        iterator = iter(iterator)
+        while True:
+            batch = list(islice(iterator, max_size))
+            if not batch:
+                break
+            yield batch
+else:
+    def _chunk(iterator: Iterable[T], max_size: int) -> Iterator[Iterable[T]]:
+        return batched(iterator, max_size)
 
 
 async def _achunk(iterator: AsyncIterable[T], max_size: int) -> AsyncIterator[List[T]]:
@@ -1070,7 +1080,7 @@ def as_chunks(iterator: AsyncIterable[T], max_size: int) -> AsyncIterator[List[T
 def as_chunks(iterator: Iterable[T], max_size: int) -> Iterator[List[T]]: ...
 
 
-def as_chunks(iterator: _Iter[T], max_size: int) -> _Iter[List[T]]:
+def as_chunks(iterator: _Iter[T], max_size: int) -> _Iter[Iterable[T]]:
     """A helper function that collects an iterator into chunks of a given size.
 
     .. versionadded:: 2.0
