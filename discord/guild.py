@@ -2031,8 +2031,8 @@ class Guild(Hashable):
         mfa_level: MFALevel = MISSING,
         raid_alerts_disabled: bool = MISSING,
         safety_alerts_channel: Optional[TextChannel] = MISSING,
-        invites_disabled_until: datetime.datetime = MISSING,
-        dms_disabled_until: datetime.datetime = MISSING,
+        invites_disabled_until: Optional[datetime.datetime] = MISSING,
+        dms_disabled_until: Optional[datetime.datetime] = MISSING,
     ) -> Guild:
         r"""|coro|
 
