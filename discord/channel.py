@@ -82,6 +82,7 @@ __all__ = (
     'GroupChannel',
     'PartialMessageable',
     'VoiceChannelEffect',
+    'VoiceChannelEffectAnimation',
     'VoiceChannelSoundEffect',
 )
 
