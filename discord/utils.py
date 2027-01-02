@@ -1048,16 +1048,16 @@ def escape_mentions(text: str) -> str:
 if HAS_BATCHED:
 
     def _chunk(iterator: Iterable[T], max_size: int) -> Iterator[Iterable[T]]:  # type: ignore
+        return batched(iterator, max_size)
+else:
+
+    def _chunk(iterator: Iterable[T], max_size: int) -> Iterator[Iterable[T]]:
         iterator = iter(iterator)
         while True:
             batch = list(islice(iterator, max_size))
             if not batch:
                 break
             yield batch
-else:
-
-    def _chunk(iterator: Iterable[T], max_size: int) -> Iterator[Iterable[T]]:
-        return batched(iterator, max_size)
 
 
 async def _achunk(iterator: AsyncIterable[T], max_size: int) -> AsyncIterator[List[T]]:
