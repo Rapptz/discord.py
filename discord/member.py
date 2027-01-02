@@ -527,7 +527,10 @@ class Member(discord.abc.Messageable, _UserTag):
 
     @property
     def vr_status(self) -> Status:
-        """:class:`Status`: The member's status set for an active virtual reality application session, if applicable."""
+        """:class:`Status`: The member's status set for an active virtual reality application session, if applicable.
+
+        .. versionadded:: 2.8
+        """
         return self.client_status.vr_status
 
     def is_on_mobile(self) -> bool:
